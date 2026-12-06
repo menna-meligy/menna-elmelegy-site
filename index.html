@@ -9,7 +9,7 @@
 <title>Mennatallah Elmelegy</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Senior software engineer moving into empirical AI safety research. Low-latency trading systems, production AI, interpretability and ML security work.">
+<meta name="description" content="Senior AI Applied Engineer. Production AI pipelines with verification loops and evals, low-latency trading systems, interpretability and ML security work.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=JetBrains+Mono:wght@400;500&family=VT323&display=swap">
 <style>
 /* ==========================================================================
@@ -43,12 +43,6 @@
   --fs-lead: 1.18rem;
   --nav-h: 58px;
   --ease: cubic-bezier(0.22, 0.8, 0.26, 1);
-}
-/* the old computer's glass: same tokens, dark values */
-.crt {
-  --line: rgba(255, 226, 190, 0.2); --line-2: rgba(255, 226, 190, 0.4);
-  --ink: #fbf0dc; --ink-2: #e6d6bd; --ink-3: #c2b097; --accent: #ff9482; --accent-ink: #2a0b08;
-  --f-pixel: "VT323", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -89,8 +83,8 @@ button { font: inherit; color: inherit; }
 main:focus { outline: none; }
 .hero, .sec, .foot { max-width: 1040px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
 .sec { padding-block: clamp(56px, 9vw, 104px) 0; }
-.sec-h { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(26px, 4vw, 44px); font: 500 clamp(1.7rem, 3.4vw, 2.3rem)/1.1 var(--f-head); color: var(--head); letter-spacing: -0.01em; }
-.sec-h::after { content: ""; flex: 0 1 300px; height: 1px; margin-left: 8px; background: var(--line-2); }
+.sec-h { white-space: nowrap; display: flex; align-items: center; gap: 14px; margin-bottom: clamp(26px, 4vw, 44px); font: 500 clamp(1.7rem, 3.4vw, 2.3rem)/1.1 var(--f-head); color: var(--head); letter-spacing: -0.01em; }
+.sec-h::after { content: ""; flex: 1 1 24px; min-width: 0; max-width: 300px; height: 1px; margin-left: 8px; background: var(--line-2); }
 .slash { color: var(--accent); font-weight: 300; }
 .sec-lead { margin: -14px 0 28px; color: var(--ink-2); }
 .sec-lead b { font: 600 1.3rem/1 var(--f-head); color: var(--ink); margin-right: 4px; }
@@ -127,60 +121,62 @@ main:focus { outline: none; }
 .aside { color: var(--ink-3); }
 .aside::before { content: "("; } .aside::after { content: ")"; }
 
-/* ---------- experience: a small old computer; each role is a window pulled out of the taskbar ---------- */
+/* ---------- experience: a road from the present (top) back to the roots (bottom) ----------
+   Each stop owns the stretch of road leading to the next one. As written here the road is complete
+   and every card is visible; app.js adds .is-live and then inks the road as the page scrolls. */
 .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
 .chips li { padding: 4px 10px; border: 1px solid var(--line-2); border-radius: 20px; font: 400 var(--fs-micro)/1.5 var(--f-mono); color: var(--ink-2); }
-.xp-pin { max-width: 640px; margin-inline: auto; }
-.pc { border-radius: 20px 20px 14px 14px; background: linear-gradient(180deg, #dcd0b9 0%, #cfc2a8 70%, #c1b398 100%); border: 1px solid #a8987b;
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), inset 0 -3px 0 rgba(90, 70, 40, 0.18), 0 26px 44px -20px rgba(60, 36, 20, 0.5); }
-.pc-face { padding: 22px 22px 10px; }
-.crt { position: relative; border-radius: 26px / 22px; background: radial-gradient(120% 110% at 50% 40%, #2b201a 0%, #1a120f 70%, #120c0a 100%); color: var(--ink-2); overflow: hidden;
-  box-shadow: 0 0 0 5px #9d8e73, 0 0 0 6px #7d6f58, inset 0 0 34px rgba(0, 0, 0, 0.75); }
-.crt::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.13) 0 1px, transparent 1px 3px), radial-gradient(90% 70% at 30% 12%, rgba(255, 255, 255, 0.07), transparent 60%); }
-.crt-desk { padding: 14px 14px 0; display: grid; gap: 12px; }
-.win { border: 2px solid var(--ink); border-radius: 4px; background: #231915; box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; min-height: 0; }
-.win-bar { display: flex; align-items: center; gap: 10px; padding: 3px 7px; background: var(--ink); color: #1a120f; flex: none;
-  background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgba(26, 18, 15, 0.28) 3px 4px); }
-.win-bar i { width: 13px; height: 13px; border: 2px solid #1a120f; background: var(--ink); flex: none; }
-.win-title { margin-inline: auto; padding: 0 12px; background: var(--ink); font: 400 1.3rem/1 var(--f-pixel); letter-spacing: 0.03em; }
-.win-body { padding: 16px 18px 18px; overflow-y: auto; min-height: 0; scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; }
-.win-body h3 { font: 400 1.75rem/1.05 var(--f-pixel); color: var(--ink); letter-spacing: 0.01em; text-shadow: 0 0 9px rgba(255, 200, 150, 0.3); }
-.win-body .at { color: var(--accent); }
-.win-body .when { margin-top: 6px; font: 400 1.15rem/1.1 var(--f-pixel); letter-spacing: 0.06em; color: var(--ink-3); }
-.bullets { margin-top: 14px; display: grid; gap: 10px; }
-.bullets li { padding-left: 1.5em; text-indent: -1.5em; font: 400 0.88rem/1.6 var(--f-mono); color: var(--ink); }
-.bullets li::before { content: "> "; color: var(--accent); white-space: pre; }
-.why-line { margin-top: 16px; padding-top: 12px; border-top: 2px dotted var(--line-2); font: 400 0.88rem/1.6 var(--f-mono); color: var(--ink); }
-.why-line .label { font: 400 1.1rem/1.1 var(--f-pixel); letter-spacing: 0.08em; color: var(--accent); }
-.taskbar { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 7px 16px 9px; border-top: 2px solid var(--ink); background: #2c201a; }
-.xp-tabs { display: flex; gap: 8px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 3px; }
-.xp-tabs::-webkit-scrollbar { display: none; }
-.xp-tabs button { padding: 3px 11px 4px; border: 2px solid var(--ink); border-radius: 3px; background: #231915; color: var(--ink); cursor: pointer; white-space: nowrap;
-  font: 400 1.25rem/1 var(--f-pixel); letter-spacing: 0.03em; box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5); }
-.xp-tabs button:hover { background: #3a2a22; }
-.xp-tabs button[aria-current="true"] { background: var(--ink); color: #1a120f; box-shadow: none; transform: translate(2px, 2px); }
-.xp-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.xp-count { flex: none; font: 400 1.2rem/1 var(--f-pixel); color: var(--ink-3); letter-spacing: 0.06em; }
-.pc-chin { display: flex; align-items: center; gap: 14px; padding: 6px 26px 14px; }
-.led { width: 8px; height: 8px; border-radius: 50%; background: #d8362c; box-shadow: 0 0 7px 1px rgba(216, 54, 44, 0.7), inset 0 -1px 1px rgba(0, 0, 0, 0.3); }
-.plate { padding: 1px 8px 2px; border-radius: 3px; background: linear-gradient(180deg, #b3261e, #8f1d17); color: #fff3e2; font: 400 1rem/1.1 "VT323", "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.14em; text-transform: uppercase; }
-.slot { margin-left: auto; width: 120px; height: 7px; border-radius: 2px; background: #3a2e22; box-shadow: inset 0 2px 2px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.5); }
-.vents { width: 54px; height: 16px; background: repeating-linear-gradient(90deg, #8f8067 0 3px, transparent 3px 7px); border-radius: 2px; opacity: 0.8; }
-.pc-foot { width: 62%; height: 14px; margin: 0 auto; border-radius: 0 0 12px 12px; background: linear-gradient(180deg, #b3a58a, #9c8e74); box-shadow: 0 14px 18px -8px rgba(60, 36, 20, 0.45); }
-:root:not(.js) .taskbar { display: none; }
-:root:not(.js) .crt-desk { padding-bottom: 14px; }
-/* live: pin the computer; scroll decides which window is pulled out of its taskbar button */
-.xp.is-live { height: calc(var(--n, 3) * 85vh + 30vh); }
-.is-live .xp-pin { position: sticky; top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 14px); }
-.is-live .crt-desk { position: relative; display: block; height: clamp(230px, calc(100vh - 340px), 400px); }
-.is-live .win { position: absolute; inset: 14px 16px 2px 14px; transform-origin: var(--ox, 50%) var(--oy, 120%);
-  transition: transform 0.55s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.3s ease, visibility 0s; }
-.is-live .win[data-state="on"] { transition-delay: 0.22s, 0.22s, 0.22s; }
-.is-live .win[data-state="off"] { transform: scale(0.06, 0.04); opacity: 0; visibility: hidden;
-  transition: transform 0.4s cubic-bezier(0.6, 0, 0.8, 0.4), opacity 0.25s ease 0.15s, visibility 0s 0.4s; }
+.road-wrap { position: relative; --ny: 22px; --mid: 88px; }
+.stop { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--mid) minmax(0, 1fr); align-items: start; min-height: 330px; padding-bottom: clamp(56px, 7vw, 88px); }
+.stop.is-end { min-height: 0; padding-bottom: 0; }
+.seg { position: absolute; left: 0; top: var(--ny); width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.seg path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.seg-bed { stroke: var(--bg-3); stroke-width: 18; }
+.seg-base { stroke: var(--line-2); stroke-width: 1.6; stroke-dasharray: 1 9; }
+.seg-ink { stroke: var(--accent); stroke-width: 3; }
+.stop-node { position: relative; z-index: 2; grid-column: 2; grid-row: 1; justify-self: center; width: 24px; height: 24px; margin-top: calc(var(--ny) - 12px); border: 2px solid var(--accent); border-radius: 50%; background: var(--bg-2); box-shadow: 0 0 0 5px var(--bg); transition: border-color 0.4s; }
+.stop-node::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--accent); transition: transform 0.5s var(--ease); }
+.is-now .stop-node::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--accent); animation: ping 2.4s var(--ease) infinite; }
+.is-end .stop-node { border-radius: 7px; transform: rotate(45deg); }
+.is-end .stop-node::after { border-radius: 3px; }
+.stop-card { position: relative; z-index: 1; grid-row: 1; padding: 20px 24px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg-2); }
+.stop-card::before { content: ""; position: absolute; top: calc(var(--ny) - 1px); width: calc(var(--mid) / 2 - 12px); height: 2px; background: var(--line-2); }
+.stop--r .stop-card { grid-column: 3; } .stop--r .stop-card::before { right: 100%; }
+.stop--l .stop-card { grid-column: 1; } .stop--l .stop-card::before { left: 100%; }
+.is-now .stop-card { border-color: rgba(179, 38, 30, 0.42); box-shadow: 0 24px 44px -30px rgba(120, 30, 20, 0.6); }
+.is-now .stop-card::before { background: var(--accent); }
+.stop-when { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 22px; }
+.live { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px 3px 8px; border-radius: 20px; background: var(--accent); color: var(--accent-ink); font: 500 var(--fs-micro)/1.4 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.live i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: glow 1.8s ease-in-out infinite; }
+.stop-card h3 { margin-top: 8px; font: 500 1.38rem/1.25 var(--f-head); color: var(--ink); text-wrap: balance; }
+.stop-org { margin-top: 2px; font: 500 1rem/1.4 var(--f-head); color: var(--accent); }
+.stop-p { margin-top: 12px; color: var(--ink); }
+.stop-org + .stop-p { margin-top: 14px; }
+.stop-side { grid-row: 1; display: grid; gap: 22px; padding-top: calc(var(--ny) - 15px); }
+.stop--r .stop-side { grid-column: 1; justify-items: end; }
+.stop--l .stop-side { grid-column: 3; justify-items: start; }
+.stop-sign { position: relative; padding: 5px 13px; border: 1.5px solid var(--head); border-radius: 6px; background: var(--bg-2); color: var(--head); box-shadow: 3px 3px 0 var(--line); font: 500 var(--fs-micro)/1.6 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+.stop-art { width: 190px; max-width: 100%; color: var(--accent); }
+.stop-art--1 { color: var(--coral); } .stop-art--2 { color: var(--amber); }
+.stop-art svg { display: block; width: 100%; height: auto; }
+.stop--r .stop-art { margin-right: clamp(150px, 20vw, 220px); }
+.stop--l .stop-art { margin-left: clamp(150px, 20vw, 220px); }
+.is-end .stop-art { margin-inline: 24px; }
+.road-tip { position: absolute; left: -8px; top: -8px; z-index: 3; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px rgba(179, 38, 30, 0.18); pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+.road-tip.is-on { opacity: 1; }
+/* live: what has not been reached yet waits, unlit and off to its side */
+.is-live .stop-card { transition: opacity 0.6s ease, transform 0.8s var(--ease); }
+.is-live .stop-side { transition: opacity 0.6s ease 0.12s, transform 0.8s var(--ease) 0.12s; }
+.is-live .stop:not(.is-in) .stop-card { opacity: 0; transform: translateX(44px); }
+.is-live .stop--l:not(.is-in) .stop-card { transform: translateX(-44px); }
+.is-live .stop:not(.is-in) .stop-side { opacity: 0; transform: translateY(18px) scale(0.94); }
+.is-live .stop:not(.is-on) .stop-node { border-color: var(--line-2); }
+.is-live .stop:not(.is-on) .stop-node::after { transform: scale(0); }
+.is-live .stop:not(.is-on) .stop-node::before { display: none; }
+@keyframes glow { 50% { opacity: 0.35; } }
+@keyframes ping { 0% { transform: scale(1); opacity: 0.7; } 70%, 100% { transform: scale(2.3); opacity: 0; } }
 
-/* ---------- research carousel ---------- */
+/* ---------- projects carousel ---------- */
 .track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px; margin: -4px; }
 .track::-webkit-scrollbar { display: none; }
 .proj { flex: 0 0 min(100%, 720px); scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 18px; background: var(--bg-2); overflow: hidden; }
@@ -289,17 +285,18 @@ main:focus { outline: none; }
   .hero { grid-template-columns: 1fr; }
   .portrait { max-width: min(330px, 78vw); }
   .about, .kit { grid-template-columns: 1fr; }
-  .pc-face { padding: 12px 12px 6px; }
-  .crt { border-radius: 16px; }
-  .slot { width: 70px; }
-  .win-body { padding: 12px 13px 14px; }
-  .win-body h3 { font-size: 1.5rem; }
-  .taskbar { padding: 6px 10px 8px; }
-  .xp-tabs { flex-wrap: wrap; gap: 6px; overflow: visible; }
-  .xp-tabs button { font-size: 1.12rem; padding: 2px 8px 3px; }
-  .xp-count { align-self: flex-start; padding-top: 6px; }
-  .is-live .crt-desk { height: clamp(230px, calc(100vh - 300px), 460px); }
-  .proj { grid-template-columns: 1fr; flex-basis: 88%; }
+  .road-wrap { --mid: 44px; }
+  .stop { grid-template-columns: var(--mid) minmax(0, 1fr); min-height: 0; padding-bottom: 44px; }
+  .seg { width: var(--mid); }
+  .seg-bed { stroke-width: 10; }
+  .stop-node { grid-column: 1; width: 20px; height: 20px; margin-top: calc(var(--ny) - 10px); }
+  .stop-node::after { inset: 3px; }
+  .stop--r .stop-side, .stop--l .stop-side { grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 60px; padding: 0 2px 12px 6px; }
+  .stop--r .stop-art, .stop--l .stop-art, .is-end .stop-art { width: 92px; margin: 0; flex: none; }
+  .stop--r .stop-card, .stop--l .stop-card { grid-column: 2; grid-row: 2; padding: 16px 18px 20px; }
+  .stop-card::before { display: none; }
+  .is-live .stop:not(.is-in) .stop-card, .is-live .stop--l:not(.is-in) .stop-card { transform: translateY(26px); }
+  .proj { grid-template-columns: 1fr; grid-template-rows: auto 1fr; flex-basis: 88%; }
   .proj-art { min-height: 130px; padding: 16px; }
   .proj-art svg { max-width: 220px; }
 }
@@ -307,6 +304,16 @@ main:focus { outline: none; }
   .nav-in { gap: 10px; }
   .nav-name { display: none; }
   .ledger > div { grid-template-columns: 1fr; }
+}
+
+/* ---------- phones ---------- */
+.net.is-tall .net-s { height: 29px; font-size: var(--ns); line-height: 29px; }
+@media (max-width: 560px) {
+  .nav-in { padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); }
+  .nav-links { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent); }
+  .nav-links a { padding: 10px 9px; }
+  .nav-icons a.iconbtn[href*="github"], .nav-icons a.iconbtn[href*="linkedin"] { display: none; }
+  .sec-h { font-size: 1.55rem; }
 }
 </style>
 <script>document.documentElement.className += " js";</script>
@@ -316,7 +323,7 @@ main:focus { outline: none; }
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="nav-name" href="#top">Mennatallah Elmelegy</a>
-    <nav class="nav-links" aria-label="Sections"><ul id="nav-links"><li><a href="#top">Home</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#research">Research</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    <nav class="nav-links" aria-label="Sections"><ul id="nav-links"><li><a href="#top">Home</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#contact">Contact</a></li></ul></nav>
     <div class="nav-icons">
       <a class="iconbtn" href="#contact" data-compose aria-label="Write an email" title="Write an email"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 8.2L20 7.5V7l-8 5.6L4 7v.5z"/></svg></a>
       <a class="iconbtn" href="https://github.com/menna-meligy" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="iconbtn" href="https://www.linkedin.com/in/menna-melegy-8441a41ab/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3.300 6.500H5V18h2.300zM6.150 5.400a1.350 1.350 0 1 0 0 2.700 1.350 1.350 0 0 0 0-2.700zM18.500 13.100c0-2.400-1.300-3.800-3.300-3.800-1.100 0-1.900.5-2.300 1.200V9.500h-2.200V18H13v-4.500c0-1.200.6-2 1.600-2s1.500.7 1.500 2V18h2.400z"/></svg></a>
@@ -334,7 +341,7 @@ main:focus { outline: none; }
   <div class="hero-text">
     <h1 id="h-hero" class="sr">Mennatallah Elmelegy</h1>
     
-    <p class="sub">Software engineer and career coach in London. By day I build deep learning tools at Signal; by night I build hardware and AI research projects.</p>
+    <p class="sub">Senior AI Applied Engineer in London. I build production AI pipelines with automated verification loops and evaluation suites, and side projects that push the same ideas further.</p>
     <p class="hero-cta"><a class="btn btn--line" href="#contact" data-compose><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 8.2L20 7.5V7l-8 5.6L4 7v.5z"/></svg><span>Say hi</span></a></p>
   </div>
 </section>
@@ -342,7 +349,7 @@ main:focus { outline: none; }
   <h2 class="sec-h" id="h-about"><span class="slash" aria-hidden="true">/</span>about me</h2>
   <div class="about about--solo">
     <div class="about-text">
-      <p class="lead">Senior software engineer shipping production AI features at Signal Ocean, after building low-latency, high-stakes trading systems at Morgan Stanley. Hands-on with LLM evaluation, interpretability (SHAP), tool-calling agents and ML-based security tooling.</p>
+      <p class="lead">Senior AI Applied Engineer building production AI pipelines at scale at Signal Ocean, after low-latency, high-stakes trading systems at Morgan Stanley. Hands-on with multi-workflow AI systems, LLM evaluation, interpretability (SHAP), tool-calling agents and ML-based security tooling.</p>
       
     </div>
     
@@ -350,58 +357,62 @@ main:focus { outline: none; }
 </section>
 <section class="sec" id="experience" aria-labelledby="h-experience">
   <h2 class="sec-h" id="h-experience"><span class="slash" aria-hidden="true">/</span>experience</h2>
-  <div class="xp" id="xp" style="--n:3">
-    <div class="xp-pin">
-      <div class="pc">
-        <div class="pc-face">
-          <div class="crt">
-            <div class="crt-desk" id="xp-desk">
-              <article class="win" id="panel-signal" data-chapter="signal" aria-labelledby="wt-signal">
-                <header class="win-bar"><i aria-hidden="true"></i><span class="win-title" id="wt-signal">Signal Ocean</span><i aria-hidden="true"></i></header>
-                <div class="win-body">
-                  <h3>Senior Software Engineer <span class="at">@ Signal Ocean Group</span></h3>
-                  <p class="when">Apr 2026 – Present</p>
-                  <ul class="bullets"><li>Build AI tools and ship production AI features end to end, automating market reports on freight rates, fleet positions and trade flows.</li></ul>
-                  
-                </div>
-              </article>
-              <article class="win" id="panel-morgan" data-chapter="morgan" aria-labelledby="wt-morgan">
-                <header class="win-bar"><i aria-hidden="true"></i><span class="win-title" id="wt-morgan">Morgan Stanley</span><i aria-hidden="true"></i></header>
-                <div class="win-body">
-                  <h3>Software Engineer II <span class="at">@ Morgan Stanley</span></h3>
-                  <p class="when">Nov 2022 – Mar 2026</p>
-                  <ul class="bullets"><li>Automated low-latency trading platforms.</li><li>Led end-to-end delivery of automation workflows (design, development, unit and QA testing, CI/CD, production monitoring) in a large shared codebase, working across traders, QA and DevOps on distributed systems.</li></ul>
-                  
-                </div>
-              </article>
-              <article class="win" id="panel-ericsson" data-chapter="ericsson" aria-labelledby="wt-ericsson">
-                <header class="win-bar"><i aria-hidden="true"></i><span class="win-title" id="wt-ericsson">Ericsson</span><i aria-hidden="true"></i></header>
-                <div class="win-body">
-                  <h3>Site Reliability Engineer <span class="at">@ Ericsson</span></h3>
-                  <p class="when">Mar – Nov 2022</p>
-                  <ul class="bullets"><li>Full-stack developer on MTAS, Ericsson's multimedia telephony application server: modernised React and Node.js modules, refactored legacy code, and built REST APIs and data visualisations for large-scale telecom performance analysis.</li></ul>
-                  
-                </div>
-              </article>
-            </div>
-            <div class="taskbar">
-              <ol class="xp-tabs" aria-label="Roles">
-                <li><button type="button" data-chapter="signal" aria-current="true">Signal Ocean</button></li>
-                <li><button type="button" data-chapter="morgan">Morgan Stanley</button></li>
-                <li><button type="button" data-chapter="ericsson">Ericsson</button></li>
-              </ol>
-              <span class="xp-count" id="xp-count" aria-hidden="true"></span>
-            </div>
-          </div>
-        </div>
-        <div class="pc-chin" aria-hidden="true"><i class="led"></i><span class="plate">menna</span><span class="slot"></span><span class="vents"></span></div>
-      </div>
-      <div class="pc-foot" aria-hidden="true"></div>
-    </div>
+  <div class="road-wrap">
+  <ol class="road" id="road" aria-label="Roadmap, from the present back to the roots">
+    <li class="stop stop--r is-now" id="stop-signal" data-chapter="signal">
+      <svg class="seg" viewBox="0 0 100 100" preserveAspectRatio="none" data-sway="36" aria-hidden="true" focusable="false"><path class="seg-bed" d="M50 0C50 22 36 22 36 50C36 78 50 78 50 100"/><path class="seg-base" d="M50 0C50 22 36 22 36 50C36 78 50 78 50 100"/><path class="seg-ink" d="M50 0C50 22 36 22 36 50C36 78 50 78 50 100"/></svg>
+      <span class="stop-node" aria-hidden="true"></span>
+      <div class="stop-side" aria-hidden="true"><span class="stop-sign">Signal Ocean</span><div class="stop-art stop-art--0"><svg viewBox="0 0 200 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 76h88l-13 20H42z"/><path d="M52 76V60h22v16M74 64h24v12M63 60V44"/><path d="M8 108c9-6 18-6 27 0s18 6 27 0 18-6 27 0 18 6 27 0 18-6 27 0 18 6 27 0 18-6 22-3" opacity=".55"/><path d="M178 42a24 24 0 1 1-9-18.700"/><path d="M170 9.500v14h-14"/><path d="M144 42l7.500 7.500L165 34"/></g></svg></div></div>
+      <article class="stop-card" aria-labelledby="st-signal">
+        <p class="stop-when"><span class="when">Apr 2026 – Present</span><span class="live"><i aria-hidden="true"></i>Now</span></p>
+        <h3 id="st-signal">Senior AI Applied Engineer</h3>
+        <p class="stop-org"><span aria-hidden="true">@ </span>Signal Ocean Group</p>
+        <p class="stop-p">Building production AI pipelines at scale. Designing multi-workflow AI systems with automated verification loops and evaluation suites that keep output quality reliable and safe.</p><p class="stop-p">Automating market reports on freight rates, fleet positions and trade flows.</p>
+        
+      </article>
+    </li>
+    <li class="stop stop--l" id="stop-morgan" data-chapter="morgan">
+      <svg class="seg" viewBox="0 0 100 100" preserveAspectRatio="none" data-sway="64" aria-hidden="true" focusable="false"><path class="seg-bed" d="M50 0C50 22 64 22 64 50C64 78 50 78 50 100"/><path class="seg-base" d="M50 0C50 22 64 22 64 50C64 78 50 78 50 100"/><path class="seg-ink" d="M50 0C50 22 64 22 64 50C64 78 50 78 50 100"/></svg>
+      <span class="stop-node" aria-hidden="true"></span>
+      <div class="stop-side" aria-hidden="true"><span class="stop-sign">Morgan Stanley</span><div class="stop-art stop-art--1"><svg viewBox="0 0 200 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 48v10M30 84v10"/><rect x="23" y="58" width="14" height="26" rx="2"/><path d="M56 34v10M56 76v10"/><rect x="49" y="44" width="14" height="32" rx="2" fill="currentColor"/><path d="M82 44v10M82 74v10"/><rect x="75" y="54" width="14" height="20" rx="2"/><path d="M108 22v10M108 66v10"/><rect x="101" y="32" width="14" height="34" rx="2" fill="currentColor"/><path d="M134 32v10M134 64v10"/><rect x="127" y="42" width="14" height="22" rx="2"/><path d="M160 10v10M160 50v10"/><rect x="153" y="20" width="14" height="30" rx="2" fill="currentColor"/><path d="M14 110h172" stroke-width="1.4" stroke-dasharray="2 7" opacity=".6"/></g></svg></div></div>
+      <article class="stop-card" aria-labelledby="st-morgan">
+        <p class="stop-when"><span class="when">Nov 2022 – Mar 2026</span></p>
+        <h3 id="st-morgan">Software Engineer II</h3>
+        <p class="stop-org"><span aria-hidden="true">@ </span>Morgan Stanley</p>
+        <p class="stop-p">Automated low-latency trading platforms.</p><p class="stop-p">Led end-to-end delivery of automation workflows (design, development, unit and QA testing, CI/CD, production monitoring) in a large shared codebase, working across traders, QA and DevOps on distributed systems.</p>
+        
+      </article>
+    </li>
+    <li class="stop stop--r" id="stop-ericsson" data-chapter="ericsson">
+      <svg class="seg" viewBox="0 0 100 100" preserveAspectRatio="none" data-sway="36" aria-hidden="true" focusable="false"><path class="seg-bed" d="M50 0C50 22 36 22 36 50C36 78 50 78 50 100"/><path class="seg-base" d="M50 0C50 22 36 22 36 50C36 78 50 78 50 100"/><path class="seg-ink" d="M50 0C50 22 36 22 36 50C36 78 50 78 50 100"/></svg>
+      <span class="stop-node" aria-hidden="true"></span>
+      <div class="stop-side" aria-hidden="true"><span class="stop-sign">Ericsson</span><div class="stop-art stop-art--2"><svg viewBox="0 0 200 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M100 36L78 108M100 36l22 72M83 90h34M89 70h22M94 53h12M70 108h60"/><circle cx="100" cy="30" r="5" fill="currentColor"/><path d="M82 14a26 26 0 0 0 0 32M118 14a26 26 0 0 1 0 32"/><path d="M66 4a46 46 0 0 0 0 52M134 4a46 46 0 0 1 0 52" opacity=".5"/></g></svg></div></div>
+      <article class="stop-card" aria-labelledby="st-ericsson">
+        <p class="stop-when"><span class="when">Mar – Nov 2022</span></p>
+        <h3 id="st-ericsson">Site Reliability Engineer</h3>
+        <p class="stop-org"><span aria-hidden="true">@ </span>Ericsson</p>
+        <p class="stop-p">Full-stack developer on MTAS, Ericsson's multimedia telephony application server: modernised React and Node.js modules, refactored legacy code, and built REST APIs and data visualisations for large-scale telecom performance analysis.</p>
+        
+      </article>
+    </li>
+    <li class="stop stop--l is-end" id="stop-roots" data-chapter="roots">
+      
+      <span class="stop-node" aria-hidden="true"></span>
+      <div class="stop-side" aria-hidden="true"><span class="stop-sign">Roots</span><div class="stop-art stop-art--0"><svg viewBox="0 0 200 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M100 12l58 22-58 22-58-22z"/><path d="M68 46v18c0 10 64 10 64 0V46"/><path d="M158 34v24"/><circle cx="158" cy="62" r="3.500" fill="currentColor"/><path d="M100 76v14M100 90c-4 12-20 8-30 22M100 90c4 12 20 8 30 22M100 90v24M86 101c-9-1-15 2-22-1M114 101c9-1 15 2 22-1" opacity=".6"/></g></svg></div></div>
+      <article class="stop-card" aria-labelledby="st-roots">
+        <p class="stop-when"><span class="when">Graduated Jul 2024</span></p>
+        <h3 id="st-roots">BSc, Computer Engineering</h3>
+        <p class="stop-org">Budapest University of Technology and Economics</p>
+        <p class="stop-p">Stipendium Hungaricum full-ride scholarship recipient.</p>
+        
+      </article>
+    </li>
+  </ol>
+  <span class="road-tip" id="road-tip" aria-hidden="true"></span>
   </div>
 </section>
-<section class="sec" id="research" aria-labelledby="h-research">
-  <h2 class="sec-h" id="h-research"><span class="slash" aria-hidden="true">/</span>research</h2>
+<section class="sec" id="projects" aria-labelledby="h-projects">
+  <h2 class="sec-h" id="h-projects"><span class="slash" aria-hidden="true">/</span>projects</h2>
   
   <div class="carousel" id="carousel">
     <ul class="track" id="track" tabindex="0" aria-label="Projects">
@@ -414,26 +425,8 @@ main:focus { outline: none; }
           
         </div>
       </li>
-      <li class="proj" id="control" data-chapter="control">
-        <div class="proj-art proj-art--1"><svg viewBox="0 0 320 150" aria-hidden="true" focusable="false"><path d="M46 20v104h236" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><path d="M58 34c70 2 150 14 206 78" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M46 62h236" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 7" opacity=".7"/><circle cx="176" cy="62" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="176" cy="62" r="2.4" fill="currentColor"/></svg></div>
-        <div class="proj-body">
-          <p class="label">Research</p>
-          <h3>Control Evaluation with a Cross-Session Monitor</h3>
-          <p>A mini control evaluation: an untrusted model solves coding tasks with a hidden sabotage side-goal, a weaker trusted model scores each solution, and a limited audit budget decides which ones get reviewed. Safety is plotted against usefulness as the audit budget changes.</p><p>Then the same idea extended across sessions: an unsafe plan is split over several sessions, and a per-session monitor is compared with one that can read memory.</p>
-          
-        </div>
-      </li>
-      <li class="proj" id="audit" data-chapter="audit">
-        <div class="proj-art proj-art--2"><svg viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor"><circle cx="160" cy="75" r="62" stroke-width="1.5" opacity="0.35" stroke-dasharray="2 7"/><circle cx="160" cy="75" r="46" stroke-width="1.5" opacity="0.53"/><circle cx="160" cy="75" r="30" stroke-width="1.5" opacity="0.71"/><circle cx="160" cy="75" r="15" stroke-width="1.5" opacity="0.89"/><path d="M160 6v20M160 124v20M82 75h20M218 75h20" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></g><rect x="176" y="52" width="11" height="11" transform="rotate(45 181.5 57.5)" fill="currentColor"/></svg></div>
-        <div class="proj-body">
-          <p class="label">Research</p>
-          <h3>Auditing a Model Organism</h3>
-          <p>A mini AuditBench: fine-tune a small open model with LoRA to carry a hidden behaviour, such as a trigger phrase that makes it flatter the user, then test whether auditors find it with black-box probing, linear probes and SHAP.</p><p>Then a defection probe: train a linear probe to detect when the organism is about to switch behaviour, and check whether it still works on triggers it has not seen.</p>
-          
-        </div>
-      </li>
       <li class="proj" id="bias" data-chapter="bias">
-        <div class="proj-art proj-art--0"><svg viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="160" y="18" width="62" height="9" rx="4.5" opacity="0.95"/><rect x="102.8" y="35" width="57" height="9" rx="4.5" opacity="0.4"/><rect x="160" y="52" width="38" height="9" rx="4.5" opacity="0.95"/><rect x="89.6" y="69" width="70" height="9" rx="4.5" opacity="0.4"/><rect x="160" y="86" width="78" height="9" rx="4.5" opacity="0.95"/><rect x="146.8" y="103" width="13" height="9" rx="4.5" opacity="0.4"/><rect x="160" y="120" width="92" height="9" rx="4.5" opacity="0.95"/></g><path d="M160 10v130" stroke="currentColor" stroke-width="1" opacity=".5"/></svg></div>
+        <div class="proj-art proj-art--1"><svg viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="160" y="18" width="62" height="9" rx="4.5" opacity="0.95"/><rect x="102.8" y="35" width="57" height="9" rx="4.5" opacity="0.4"/><rect x="160" y="52" width="38" height="9" rx="4.5" opacity="0.95"/><rect x="89.6" y="69" width="70" height="9" rx="4.5" opacity="0.4"/><rect x="160" y="86" width="78" height="9" rx="4.5" opacity="0.95"/><rect x="146.8" y="103" width="13" height="9" rx="4.5" opacity="0.4"/><rect x="160" y="120" width="92" height="9" rx="4.5" opacity="0.95"/></g><path d="M160 10v130" stroke="currentColor" stroke-width="1" opacity=".5"/></svg></div>
         <div class="proj-body">
           <p class="label">Project</p>
           <h3>LLM Bias Detection &amp; Interpretability</h3>
@@ -441,8 +434,17 @@ main:focus { outline: none; }
           
         </div>
       </li>
+      <li class="proj" id="dressa" data-chapter="dressa">
+        <div class="proj-art proj-art--2"><svg viewBox="70 0 180 152" aria-hidden="true" focusable="false"><path d="M141 37c8 9 30 9 38 0l19 9-7 24-12-5c-1 24 7 44 19 67h-76c12-23 20-43 19-67l-12 5-7-24z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M160 22v20M130 44h60M130 44l-14 34M190 44l14 34M130 44l12 54M190 44l-12 54M142 98h36M142 98l-3 40M178 98l3 40" stroke-width="1.2" opacity=".55"/><path d="M98 22V8h14M222 22V8h-14M98 130v14h14M222 130v14h-14" stroke-width="2"/><path d="M98 30v92M222 30v92M120 8h80M120 144h80" stroke-width="1.2" stroke-dasharray="2 7" opacity=".7"/></g><g fill="currentColor"><circle cx="160" cy="22" r="5"/><circle cx="130" cy="44" r="4"/><circle cx="190" cy="44" r="4"/><circle cx="116" cy="78" r="3.4"/><circle cx="204" cy="78" r="3.4"/><circle cx="142" cy="98" r="4"/><circle cx="178" cy="98" r="4"/><circle cx="139" cy="138" r="3.4"/><circle cx="181" cy="138" r="3.4"/></g></svg></div>
+        <div class="proj-body">
+          <p class="label">Project</p>
+          <h3>Dressa Mirror: virtual try-on</h3>
+          <p>Flutter app (English and Arabic) whose Mirror tries clothes on over a camera, a photo or a plain backdrop. A pipeline cuts each garment out of its photo in the browser (U2Net via ONNX Runtime Web), finds the body (MediaPipe Pose in the browser, ML Kit on phones) and pins and scales the piece to it.</p><p>The outfit engine and the pipeline are covered by 100 automated tests, plus an 80-case fit eval harness. A local AI factory scans for failures, has a code-mode worker propose a fix in an isolated git worktree, verifies it deterministically, has a different model review it, and leaves a branch for me to merge. The offline pipeline is tested with a scripted model; the live model calls have not been run yet.</p><p>Body tracking is an MVP: a flat overlay, not yet run on a phone.</p>
+          <p class="proj-links"><a class="link link--icon" href="https://github.com/menna-meligy/dressa" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>dressa</span><span class="ext" aria-hidden="true">↗</span></a></p>
+        </div>
+      </li>
       <li class="proj" id="lomy" data-chapter="lomy">
-        <div class="proj-art proj-art--1"><svg viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="40" cy="34" r="4" opacity="0.35"/><circle cx="62" cy="34" r="4" opacity="0.48"/><circle cx="84" cy="34" r="4" opacity="0.61"/><circle cx="106" cy="34" r="4" opacity="0.74"/><circle cx="128" cy="34" r="4" opacity="0.87"/><circle cx="150" cy="34" r="6" opacity="1.00"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="34" y="70" width="110" height="46" rx="10"/><rect x="176" y="70" width="110" height="46" rx="10" stroke-dasharray="3 6"/><path d="M89 44v26M150 34c50 0 81 8 81 36M144 93h32M286 93h18" stroke-linecap="round"/></g><g fill="currentColor"><rect x="48" y="84" width="60" height="5" rx="2.5"/><rect x="48" y="96" width="82" height="5" rx="2.5" opacity=".6"/><circle cx="206" cy="93" r="5"/><circle cx="231" cy="93" r="5" opacity=".7"/><circle cx="256" cy="93" r="5" opacity=".45"/></g></svg></div>
+        <div class="proj-art proj-art--0"><svg viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="40" cy="34" r="4" opacity="0.35"/><circle cx="62" cy="34" r="4" opacity="0.48"/><circle cx="84" cy="34" r="4" opacity="0.61"/><circle cx="106" cy="34" r="4" opacity="0.74"/><circle cx="128" cy="34" r="4" opacity="0.87"/><circle cx="150" cy="34" r="6" opacity="1.00"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="34" y="70" width="110" height="46" rx="10"/><rect x="176" y="70" width="110" height="46" rx="10" stroke-dasharray="3 6"/><path d="M89 44v26M150 34c50 0 81 8 81 36M144 93h32M286 93h18" stroke-linecap="round"/></g><g fill="currentColor"><rect x="48" y="84" width="60" height="5" rx="2.5"/><rect x="48" y="96" width="82" height="5" rx="2.5" opacity=".6"/><circle cx="206" cy="93" r="5"/><circle cx="231" cy="93" r="5" opacity=".7"/><circle cx="256" cy="93" r="5" opacity=".45"/></g></svg></div>
         <div class="proj-body">
           <p class="label">Project</p>
           <h3>Lomy: persistent-memory voice agent</h3>
@@ -519,8 +521,8 @@ window.PORTRAIT = {"cols":104,"rows":126,"data":"0000000000000000000000000000000
 /*
  * app.js — progressive enhancement. The page is complete without it.
  *   1. dot-matrix portrait on a canvas (assemble, breathe, react to the pointer)
- *   2. experience on an old computer: scrolling pulls each role's window out of the taskbar
- *   3. research carousel buttons
+ *   2. experience roadmap: the road inks itself on scroll, stops light up, cards slide in
+ *   3. projects carousel buttons
  *      toolkit network: dotted head -> group nodes -> skill nodes, with signals along the edges
  *   4. copy buttons, current section in the nav
  */
@@ -617,55 +619,78 @@ window.PORTRAIT = {"cols":104,"rows":126,"data":"0000000000000000000000000000000
     if (mq.addEventListener) mq.addEventListener("change", function () { draw(performance.now()); kick(); });
   })();
 
-  /* ====================== 2. experience on an old computer ======================
-     The section is n screens tall and the computer is pinned inside it. Scroll progress picks
-     the role; its window is pulled out of its taskbar button (the transform origin is the
-     button) and the previous window tucks back into its own. */
-  var xp = $("#xp"), desk = $("#xp-desk"), tabs = $$("#xp .xp-tabs button"), wins = $$("#xp .win"), xpCount = $("#xp-count"), xpNow = -1;
-  function showXp(i) {
-    if (i === xpNow) return;
-    xpNow = i;
-    wins.forEach(function (w, k) {
-      w.setAttribute("data-state", k === i ? "on" : "off");
-      if (k === i) { w.removeAttribute("aria-hidden"); w.inert = false; } else { w.setAttribute("aria-hidden", "true"); w.inert = true; }
-    });
-    tabs.forEach(function (t, k) { if (k === i) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
-    if (xpCount) xpCount.textContent = (i + 1) + "/" + wins.length;
-  }
-  function xpOrigins() {                       // each window grows from, and shrinks to, its own button
-    var d = desk.getBoundingClientRect();
-    wins.forEach(function (w, k) {
-      var b = tabs[k].getBoundingClientRect();
-      w.style.setProperty("--ox", (b.left + b.width / 2 - d.left - w.offsetLeft).toFixed(1) + "px");
-      w.style.setProperty("--oy", (b.top + b.height / 2 - d.top - w.offsetTop).toFixed(1) + "px");
-    });
-  }
-  function xpRange() { var r = xp.getBoundingClientRect(); return { top: r.top + W.pageYOffset, travel: Math.max(1, r.height - W.innerHeight) }; }
-  function xpScroll() {
-    var g = xpRange(), t = (W.pageYOffset - g.top + W.innerHeight * 0.25) / g.travel;
-    showXp(Math.max(0, Math.min(wins.length - 1, Math.floor(t * wins.length))));
-  }
-  function xpGo(i) {
-    var g = xpRange();
-    W.scrollTo({ top: g.top + g.travel * (i + 0.5) / wins.length - W.innerHeight * 0.25, behavior: reduced() ? "auto" : "smooth" });
-  }
-  if (xp && desk && wins.length && tabs.length === wins.length) {
-    xp.classList.add("is-live");
-    xpOrigins(); xpScroll();
-    W.addEventListener("scroll", function () { W.requestAnimationFrame(xpScroll); }, { passive: true });
-    W.addEventListener("resize", function () { xpOrigins(); xpScroll(); });
-    if (D.fonts && D.fonts.ready) D.fonts.ready.then(xpOrigins);
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { xpGo(i); });
-      t.addEventListener("keydown", function (e) {
-        var d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
-        if (!d) return;
-        e.preventDefault();
-        var n = (i + d + tabs.length) % tabs.length;
-        tabs[n].focus({ preventScroll: true }); xpGo(n);
+  /* ====================== 2. experience: the road ======================
+     Without this the road is drawn in full and every stop is visible. Here each stretch of road is
+     redrawn in pixels (so its length is real), then inked down to a line 60% of the way down the
+     window as the page scrolls; a stop lights up when the ink reaches it and its card slides in. */
+  (function roadmap() {
+    var wrap = $(".road-wrap"), road = $("#road"), tip = $("#road-tip"), stops = $$("#road .stop");
+    if (!wrap || !road || stops.length < 2 || !W.requestAnimationFrame) return;
+    var segs = [], nodes = [], cur = -1, target = 0, raf = 0, live = false;
+    function shape(w, h, sway) {
+      var c = w / 2, x = w * sway / 100, n = function (v) { return v.toFixed(1); };
+      return "M" + n(c) + " 0C" + n(c) + " " + n(h * 0.22) + " " + n(x) + " " + n(h * 0.22) + " " + n(x) + " " + n(h * 0.5) +
+        "C" + n(x) + " " + n(h * 0.78) + " " + n(c) + " " + n(h * 0.78) + " " + n(c) + " " + n(h);
+    }
+    function layout() {
+      var ny = parseFloat(W.getComputedStyle(wrap).getPropertyValue("--ny")) || 22;
+      nodes = stops.map(function (st) { return st.offsetTop + ny; });
+      segs = stops.map(function (st, i) {
+        var svg = $(".seg", st);
+        if (!svg) return null;
+        var w = svg.getBoundingClientRect().width, h = st.offsetHeight, d = shape(w, h, +svg.getAttribute("data-sway") || 50);
+        svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+        $$("path", svg).forEach(function (p) { p.setAttribute("d", d); });
+        var ink = $(".seg-ink", svg), len = ink.getTotalLength();
+        ink.style.strokeDasharray = len.toFixed(1) + " " + (len + 4).toFixed(1);
+        return { ink: ink, len: len, h: h, x: st.offsetLeft, y: nodes[i], at: -1 };
       });
-    });
-  }
+    }
+    function lengthAt(sg, y) {                 // the road never doubles back, so y picks one point on it
+      var lo = 0, hi = sg.len, k, m;
+      for (k = 0; k < 14; k++) { m = (lo + hi) / 2; if (sg.ink.getPointAtLength(m).y < y) lo = m; else hi = m; }
+      return (lo + hi) / 2;
+    }
+    function paint(y) {
+      var px = null, py = 0, last = nodes.length - 1;
+      segs.forEach(function (sg) {
+        if (!sg) return;
+        var f = Math.max(0, Math.min(1, (y - sg.y) / sg.h)), L = f <= 0 ? 0 : f >= 1 ? sg.len : lengthAt(sg, f * sg.h), p;
+        if (Math.abs(L - sg.at) > 0.2) { sg.at = L; sg.ink.style.strokeDashoffset = (sg.len - L).toFixed(1); }
+        if (f > 0 && f < 1) { p = sg.ink.getPointAtLength(L); px = sg.x + p.x; py = sg.y + p.y; }
+      });
+      stops.forEach(function (st, i) { st.classList.toggle("is-on", y >= nodes[i] - 1); });
+      if (tip) {
+        tip.classList.toggle("is-on", px !== null && y < nodes[last] - 6);
+        if (px !== null) tip.style.transform = "translate(" + px.toFixed(1) + "px," + py.toFixed(1) + "px)";
+      }
+    }
+    function frame() {
+      raf = 0;
+      if (!live) return;
+      var top = road.getBoundingClientRect().top, vh = W.innerHeight;
+      target = Math.max(-40, Math.min(road.offsetHeight + 40, vh * 0.6 - top));
+      cur = cur === -1 ? target : cur + (target - cur) * 0.2;      // first frame: no catching up from the top
+      if (Math.abs(target - cur) < 0.4) cur = target;
+      paint(cur);
+      stops.forEach(function (st) { if (!st.classList.contains("is-in") && st.getBoundingClientRect().top < vh * 0.82) st.classList.add("is-in"); });
+      if (cur !== target) kick();
+    }
+    function kick() { if (!raf) raf = W.requestAnimationFrame(frame); }
+    function start() {
+      if (reduced()) {                         // reduced motion: the static road, as written in the markup
+        live = false; wrap.classList.remove("is-live"); if (tip) tip.classList.remove("is-on");
+        segs.forEach(function (sg) { if (sg) { sg.ink.style.strokeDasharray = ""; sg.ink.style.strokeDashoffset = ""; } });
+        return;
+      }
+      live = true; cur = -1; wrap.classList.add("is-live"); layout(); kick();
+    }
+    start();
+    W.addEventListener("scroll", kick, { passive: true });
+    W.addEventListener("resize", function () { if (live) { layout(); kick(); } });
+    if (W.ResizeObserver) new W.ResizeObserver(function () { if (live) { layout(); kick(); } }).observe(road);
+    if (mq.addEventListener) mq.addEventListener("change", start);
+  })();
 
   /* ====================== 3. carousel ====================== */
   var track = $("#track"), cards = $$("#track .proj"), prev = $("#car-prev"), next = $("#car-next"), count = $("#car-count");
@@ -772,8 +797,8 @@ window.PORTRAIT = {"cols":104,"rows":126,"data":"0000000000000000000000000000000
     function layout() {
       Wd = el.clientWidth; if (!Wd) return false;
       tall = Wd < 760; el.classList.toggle("is-tall", tall);
-      var g, k, y, row = tall ? 25 : 28; seed = 5;
-      el.style.setProperty("--ns", (tall ? 12.5 : 13) + "px");
+      var g, k, y, row = tall ? 33 : 28; seed = 5;
+      el.style.setProperty("--ns", (tall ? 13.5 : 13) + "px");
       if (!tall) {
         // central cell body; groups to either side of it; each group's skills fan outward on that side
         var cx = Wd / 2, load = [0, 0], side = [], tot = [0, 0], y0 = [0, 0], gapY = 34;
@@ -813,7 +838,7 @@ window.PORTRAIT = {"cols":104,"rows":126,"data":"0000000000000000000000000000000
       dpr = Math.min(W.devicePixelRatio || 1, 2); cv.width = Math.round(Wd * dpr); cv.height = Math.round(Hd * dpr);
       skills.forEach(function (s) {
         s.el.classList.toggle("is-left", s.sg < 0);
-        s.el.style.transform = s.sg < 0 ? "translate(" + (s.x + 9).toFixed(1) + "px," + (s.y - 11).toFixed(1) + "px) translateX(-100%)" : "translate(" + (s.x - 9).toFixed(1) + "px," + (s.y - 11).toFixed(1) + "px)";
+        s.el.style.transform = s.sg < 0 ? "translate(" + (s.x + 9).toFixed(1) + "px," + (s.y - (tall ? 14.5 : 11)).toFixed(1) + "px) translateX(-100%)" : "translate(" + (s.x - 9).toFixed(1) + "px," + (s.y - (tall ? 14.5 : 11)).toFixed(1) + "px)";
       });
       groups.forEach(function (gr) { gr.el.style.transform = tall ? "translate(" + (gr.x - 12).toFixed(1) + "px," + (gr.y - 13).toFixed(1) + "px)" : "translate(" + gr.x.toFixed(1) + "px," + (gr.y - 40).toFixed(1) + "px) translateX(-50%)"; });
       inputs.forEach(function (n) { cell(n, tall ? 13 : 19, 99); });
@@ -1032,7 +1057,13 @@ window.PORTRAIT = {"cols":104,"rows":126,"data":"0000000000000000000000000000000
     secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) cur = i; });
     if (W.innerHeight + W.pageYOffset >= R.scrollHeight - 4) cur = secs.length - 1;
     links.forEach(function (a, i) { if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    if (cur !== spyLast) {
+      spyLast = cur;
+      var box = links[0] && links[0].closest(".nav-links"), act = links[cur];
+      if (box && act && box.scrollWidth > box.clientWidth) box.scrollTo({ left: Math.max(0, act.offsetLeft - (box.clientWidth - act.offsetWidth) / 2), behavior: reduced() ? "auto" : "smooth" });
+    }
   }
+  var spyLast = -1;
   var spyQueued = false;
   W.addEventListener("scroll", function () { if (!spyQueued) { spyQueued = true; W.requestAnimationFrame(function () { spyQueued = false; spy(); }); } }, { passive: true });
   spy();

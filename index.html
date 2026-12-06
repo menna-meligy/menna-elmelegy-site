@@ -194,6 +194,9 @@ main:focus { outline: none; }
 .proj--grid .proj-art { min-height: 140px; padding: 18px; }
 .proj--grid .proj-art svg { max-width: 240px; }
 .proj--grid .chips { margin-top: 14px; }
+/* Dressa and The Compass icons share one height so the two cards match */
+.proj-art--tall { min-height: 230px; }
+.proj-art--tall svg { height: 194px; width: auto; max-width: 100%; }
 /* research carousel: same card as the projects grid, two across, so both rows line up */
 .track { align-items: stretch; padding: 4px 0; margin: -4px 0; }
 .track .proj.proj--row { flex: 0 0 calc((100% - 20px) / 2); }
@@ -416,7 +419,7 @@ main:focus { outline: none; }
   <h2 class="sec-h" id="h-projects"><span class="slash" aria-hidden="true">/</span>projects</h2>
   <ul class="pgrid" aria-label="Projects">
       <li class="proj proj--grid" id="dressa" data-chapter="dressa">
-        <div class="proj-art proj-art--0"><svg viewBox="70 0 180 152" aria-hidden="true" focusable="false"><path d="M141 37c8 9 30 9 38 0l19 9-7 24-12-5c-1 24 7 44 19 67h-76c12-23 20-43 19-67l-12 5-7-24z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M160 22v20M130 44h60M130 44l-14 34M190 44l14 34M130 44l12 54M190 44l-12 54M142 98h36M142 98l-3 40M178 98l3 40" stroke-width="1.2" opacity=".55"/><path d="M98 22V8h14M222 22V8h-14M98 130v14h14M222 130v14h-14" stroke-width="2"/><path d="M98 30v92M222 30v92M120 8h80M120 144h80" stroke-width="1.2" stroke-dasharray="2 7" opacity=".7"/></g><g fill="currentColor"><circle cx="160" cy="22" r="5"/><circle cx="130" cy="44" r="4"/><circle cx="190" cy="44" r="4"/><circle cx="116" cy="78" r="3.4"/><circle cx="204" cy="78" r="3.4"/><circle cx="142" cy="98" r="4"/><circle cx="178" cy="98" r="4"/><circle cx="139" cy="138" r="3.4"/><circle cx="181" cy="138" r="3.4"/></g></svg></div>
+        <div class="proj-art proj-art--0 proj-art--tall"><svg viewBox="70 0 180 152" aria-hidden="true" focusable="false"><path d="M141 37c8 9 30 9 38 0l19 9-7 24-12-5c-1 24 7 44 19 67h-76c12-23 20-43 19-67l-12 5-7-24z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M160 22v20M130 44h60M130 44l-14 34M190 44l14 34M130 44l12 54M190 44l-12 54M142 98h36M142 98l-3 40M178 98l3 40" stroke-width="1.2" opacity=".55"/><path d="M98 22V8h14M222 22V8h-14M98 130v14h14M222 130v14h-14" stroke-width="2"/><path d="M98 30v92M222 30v92M120 8h80M120 144h80" stroke-width="1.2" stroke-dasharray="2 7" opacity=".7"/></g><g fill="currentColor"><circle cx="160" cy="22" r="5"/><circle cx="130" cy="44" r="4"/><circle cx="190" cy="44" r="4"/><circle cx="116" cy="78" r="3.4"/><circle cx="204" cy="78" r="3.4"/><circle cx="142" cy="98" r="4"/><circle cx="178" cy="98" r="4"/><circle cx="139" cy="138" r="3.4"/><circle cx="181" cy="138" r="3.4"/></g></svg></div>
         <div class="proj-body">
           <p class="label">Project</p>
           <h3>Dressa</h3>
@@ -426,7 +429,7 @@ main:focus { outline: none; }
         </div>
       </li>
       <li class="proj proj--grid" id="compass" data-chapter="compass">
-        <div class="proj-art proj-art--1"><svg viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor"><circle cx="160" cy="75" r="56" stroke-width="1.6"/><circle cx="160" cy="75" r="46" stroke-width="1" stroke-dasharray="2 6" opacity=".6"/><path d="M160 12v10M160 128v10M97 75h10M213 75h10" stroke-width="1.6" stroke-linecap="round"/></g><path d="M160 75l16-40-8 44z" fill="currentColor"/><path d="M160 75l-16 40 8-44z" fill="currentColor" opacity=".35"/><circle cx="160" cy="75" r="4" fill="var(--paper,#fff)" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <div class="proj-art proj-art--1 proj-art--tall"><svg viewBox="92 8 136 134" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor"><circle cx="160" cy="75" r="56" stroke-width="1.6"/><circle cx="160" cy="75" r="46" stroke-width="1" stroke-dasharray="2 6" opacity=".6"/><path d="M160 12v10M160 128v10M97 75h10M213 75h10" stroke-width="1.6" stroke-linecap="round"/></g><path d="M160 75l16-40-8 44z" fill="currentColor"/><path d="M160 75l-16 40 8-44z" fill="currentColor" opacity=".35"/><circle cx="160" cy="75" r="4" fill="var(--paper,#fff)" stroke="currentColor" stroke-width="1.6"/></svg></div>
         <div class="proj-body">
           <p class="label">Project</p>
           <h3>The Compass: coaching platform</h3>

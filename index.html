@@ -177,18 +177,20 @@ main:focus { outline: none; }
 @keyframes ping { 0% { transform: scale(1); opacity: 0.7; } 70%, 100% { transform: scale(2.3); opacity: 0; } }
 
 /* ---------- projects carousel ---------- */
-.track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px; margin: -4px; }
+.track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 4px; margin: -4px; align-items: stretch; }
+@media (max-width: 860px) { .track { grid-template-columns: minmax(0, 1fr); } }
 .track::-webkit-scrollbar { display: none; }
-.proj { flex: 0 0 min(100%, 720px); scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 18px; background: var(--bg-2); overflow: hidden; }
-.proj-art { display: grid; place-items: center; padding: 24px; min-height: 180px; background: radial-gradient(120% 120% at 20% 10%, var(--bg-3), var(--bg-2)); color: var(--accent); }
+.proj { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; border: 1px solid var(--line); border-radius: 18px; background: var(--bg-2); overflow: hidden; }
+.proj-art { display: grid; place-items: center; padding: 18px; min-height: 140px; background: radial-gradient(120% 120% at 20% 10%, var(--bg-3), var(--bg-2)); color: var(--accent); }
 .proj-art--1 { color: var(--coral); } .proj-art--2 { color: var(--amber); }
-.proj-art svg { width: 100%; max-width: 280px; height: auto; }
+.proj-art svg { width: 100%; max-width: 240px; height: auto; }
 .proj-body { padding: 24px 26px 26px; min-width: 0; }
 .proj-body h3 { margin: 2px 0 10px; font: 500 1.32rem/1.25 var(--f-head); color: var(--ink); text-wrap: balance; }
 .proj-body > p { color: var(--ink); }
 .proj-body > p + p:not([class]) { margin-top: 0.7em; }
 .proj-links { margin-top: 16px; }
-.car-nav { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+.car-nav { display: none !important; }
+.car-nav-old { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
 .car-nav .iconbtn { border: 1px solid var(--line-2); }
 .car-nav .iconbtn:disabled { opacity: 0.35; cursor: default; }
 .flip { display: grid; transform: scaleX(-1); }
@@ -341,7 +343,7 @@ main:focus { outline: none; }
   <div class="hero-text">
     <h1 id="h-hero" class="sr">Mennatallah Elmelegy</h1>
     
-    <p class="sub">Senior AI Applied Engineer in London. By day I build deep learning tools at Signal; by night I build hardware and AI research projects. I don't believe in sleeping.</p>
+    <p class="sub">Senior AI Applied Engineer in London. By day I build deep learning tools at Signal; by night I build hardware and conduct AI research. I don't believe in sleeping. Sleep is just a model I haven't fine-tuned yet.</p>
     <p class="hero-cta"><a class="btn btn--line" href="#contact" data-compose><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 8.2L20 7.5V7l-8 5.6L4 7v.5z"/></svg><span>Say hi</span></a></p>
   </div>
 </section>
@@ -349,7 +351,7 @@ main:focus { outline: none; }
   <h2 class="sec-h" id="h-about"><span class="slash" aria-hidden="true">/</span>about me</h2>
   <div class="about about--solo">
     <div class="about-text">
-      <p class="lead">Senior AI Applied Engineer building production AI pipelines at Signal Ocean, after low-latency trading systems at Morgan Stanley. Hands-on with LLM evaluation, agents, SHAP interpretability and ML security tooling.</p>
+      <p class="lead">Senior AI Applied Engineer building production AI pipelines at Signal Ocean, after low-latency trading systems at Morgan Stanley. Hands-on with LLM evaluation, agentic systems, SHAP interpretability and ML security tooling.</p>
       
     </div>
     
@@ -367,7 +369,7 @@ main:focus { outline: none; }
         <p class="stop-when"><span class="when">Apr 2026 – Present</span><span class="live"><i aria-hidden="true"></i>Now</span></p>
         <h3 id="st-signal">Senior AI Applied Engineer</h3>
         <p class="stop-org"><span aria-hidden="true">@ </span>Signal Ocean Group</p>
-        <p class="stop-p">Building production AI pipelines at scale. Designing multi-workflow AI systems with automated verification loops and evaluation suites that keep output quality reliable and safe.</p><p class="stop-p">Automating market reports on freight rates, fleet positions and trade flows.</p>
+        <p class="stop-p">Building production AI pipelines at scale. Designing multi-workflow AI systems with automated verification loops and evaluation suites that keep output quality reliable and safe.</p>
         
       </article>
     </li>
@@ -472,7 +474,7 @@ main:focus { outline: none; }
 <section class="sec" id="toolkit" aria-labelledby="h-toolkit">
   <h2 class="sec-h" id="h-toolkit"><span class="slash" aria-hidden="true">/</span>toolkit</h2>
   <div class="kit kit-plain">
-    <section class="kit-group" aria-labelledby="h-kit-0"><h3 id="h-kit-0">AI / ML</h3><p class="kit-list">Python, PyTorch, TensorFlow, Hugging Face Transformers, Explainable AI (SHAP, LIME), AI agents, Tool calling, Prompt engineering, Model evaluation, Fine-tuning, Pandas, NumPy, PySpark, JupyterLab</p></section>
+    <section class="kit-group" aria-labelledby="h-kit-0"><h3 id="h-kit-0">AI / ML</h3><p class="kit-list">Python, PyTorch, TensorFlow, Hugging Face Transformers, Explainable AI (SHAP, LIME), Agentic systems, Tool calling, Prompt engineering, Model evaluation, Fine-tuning, Pandas, NumPy, PySpark, JupyterLab</p></section>
     <section class="kit-group" aria-labelledby="h-kit-1"><h3 id="h-kit-1">Systems</h3><p class="kit-list">Kubernetes, Docker, AWS, Azure, Terraform, Jenkins, Linux, Microservices, Event-driven design, C, C++, Java</p></section>
     <section class="kit-group" aria-labelledby="h-kit-2"><h3 id="h-kit-2">Web &amp; data</h3><p class="kit-list">TypeScript, JavaScript, React, Next.js, Node.js, FastAPI, Flask, SQL, PostgreSQL, MongoDB, DynamoDB, GraphQL</p></section>
     <section class="kit-group" aria-labelledby="h-kit-3"><h3 id="h-kit-3">Security</h3><p class="kit-list">Network anomaly detection, IDS/IPS, Firewalls, CCNA</p></section>
@@ -481,7 +483,7 @@ main:focus { outline: none; }
     <canvas class="net-cv" aria-hidden="true"></canvas>
     <div class="net-group" role="group" aria-label="AI / ML">
       <button type="button" class="net-g" data-g="0">AI / ML</button>
-      <button type="button" class="net-s" data-g="0">Python</button><button type="button" class="net-s" data-g="0">PyTorch</button><button type="button" class="net-s" data-g="0">TensorFlow</button><button type="button" class="net-s" data-g="0">Hugging Face Transformers</button><button type="button" class="net-s" data-g="0">Explainable AI (SHAP, LIME)</button><button type="button" class="net-s" data-g="0">AI agents</button><button type="button" class="net-s" data-g="0">Tool calling</button><button type="button" class="net-s" data-g="0">Prompt engineering</button><button type="button" class="net-s" data-g="0">Model evaluation</button><button type="button" class="net-s" data-g="0">Fine-tuning</button><button type="button" class="net-s" data-g="0">Pandas</button><button type="button" class="net-s" data-g="0">NumPy</button><button type="button" class="net-s" data-g="0">PySpark</button><button type="button" class="net-s" data-g="0">JupyterLab</button>
+      <button type="button" class="net-s" data-g="0">Python</button><button type="button" class="net-s" data-g="0">PyTorch</button><button type="button" class="net-s" data-g="0">TensorFlow</button><button type="button" class="net-s" data-g="0">Hugging Face Transformers</button><button type="button" class="net-s" data-g="0">Explainable AI (SHAP, LIME)</button><button type="button" class="net-s" data-g="0">Agentic systems</button><button type="button" class="net-s" data-g="0">Tool calling</button><button type="button" class="net-s" data-g="0">Prompt engineering</button><button type="button" class="net-s" data-g="0">Model evaluation</button><button type="button" class="net-s" data-g="0">Fine-tuning</button><button type="button" class="net-s" data-g="0">Pandas</button><button type="button" class="net-s" data-g="0">NumPy</button><button type="button" class="net-s" data-g="0">PySpark</button><button type="button" class="net-s" data-g="0">JupyterLab</button>
     </div>
     <div class="net-group" role="group" aria-label="Systems">
       <button type="button" class="net-g" data-g="1">Systems</button>

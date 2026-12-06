@@ -329,6 +329,109 @@ main:focus { outline: none; }
   .nav-icons a.iconbtn[href*="github"], .nav-icons a.iconbtn[href*="linkedin"] { display: none; }
   .sec-h { font-size: 1.55rem; }
 }
+
+/* ---------- papers: yellow sheets in a carousel ---------- */
+.papers { position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr) 46px; grid-template-areas: "top top top" "prev track next"; column-gap: 14px; row-gap: 14px; }
+.pp-top { grid-area: top; display: flex; align-items: center; gap: 14px; justify-content: center; }
+.pp-count { font: 500 var(--fs-micro)/1 var(--f-mono); color: var(--ink-3); letter-spacing: 0.1em; }
+.pp-dots { display: flex; gap: 7px; }
+.pp-dots i { width: 22px; height: 4px; border-radius: 2px; background: var(--line-2); transition: background .25s, width .25s var(--ease); cursor: pointer; }
+.pp-dots i.on { background: var(--accent); width: 40px; }
+.pp-btn { position: sticky; top: calc(50vh - 23px); align-self: start; width: 46px; height: 46px; border: 1px solid var(--line-2); background: var(--bg-2); z-index: 2; }
+.pp-prev { grid-area: prev; } .pp-next { grid-area: next; }
+.pp-btn:disabled { opacity: .3; cursor: default; }
+.pp-track { grid-area: track; display: flex; align-items: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 24px; min-width: 0; padding: 4px 2px 18px; }
+.pp-track::-webkit-scrollbar { display: none; }
+.paper-slide { flex: 0 0 100%; scroll-snap-align: center; min-width: 0; }
+:root:not(.js) .pp-btn, :root:not(.js) .pp-top { display: none; }
+:root:not(.js) .papers { grid-template-columns: minmax(0, 1fr); grid-template-areas: "track"; }
+
+.sheet { --y: #fdee9a; --y2: #f9e27a; --rule: rgba(122, 88, 0, 0.17); --pi: #2b2200; --pi2: #4a3c06; position: relative; max-width: 860px; margin: 0 auto; padding: 38px 44px 44px 84px; color: var(--pi2);
+  background: linear-gradient(90deg, transparent 62px, rgba(179, 38, 30, .55) 62px, rgba(179, 38, 30, .55) 63px, transparent 63px, transparent 67px, rgba(179, 38, 30, .3) 67px, rgba(179, 38, 30, .3) 68px, transparent 68px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px), linear-gradient(180deg, var(--y), var(--y2));
+  border-radius: 4px 14px 14px 4px; box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 18px 40px -22px rgba(74, 44, 30, .55), 0 2px 5px rgba(74, 44, 30, .2); }
+.sheet::before { content: ""; position: absolute; left: 20px; top: 0; bottom: 0; width: 14px; background: radial-gradient(circle 6px at 7px 24px, var(--bg) 5.5px, rgba(74,44,30,.35) 6px, transparent 7px) 0 0 / 14px 96px repeat-y; opacity: .9; }
+.sheet-k { font: 500 var(--fs-micro)/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #8a2a12; }
+.sheet-t { margin: 10px 0 8px; font: 600 clamp(1.5rem, 3.4vw, 2.1rem)/1.18 var(--f-head); color: var(--pi); text-wrap: balance; }
+.sheet-m { font: 400 .78rem/1.5 var(--f-mono); color: var(--pi2); }
+.sheet-head { padding-bottom: 14px; border-bottom: 2px solid var(--pi); margin-bottom: 18px; }
+.abs { margin: 0 0 18px; padding: 14px 18px 14px; border: 1.5px dashed rgba(43, 34, 0, .5); border-radius: 6px; background: rgba(255, 255, 255, .28); }
+.abs-l { display: inline-block; margin-bottom: 4px; font: 600 .7rem/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #8a2a12; }
+.abs p { color: var(--pi); font-size: 1.04rem; line-height: 1.6; }
+.sheet p { color: var(--pi); }
+.hl { color: inherit; background: linear-gradient(100deg, rgba(255, 112, 60, .5), rgba(255, 150, 70, .42)) no-repeat 0 88% / 100% 62%; padding: 0 .12em; margin: 0 -.12em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.js .hl { background-size: 0% 62%; transition: background-size .9s var(--ease) .25s; }
+.js .in .hl, .js .sheet--soon .hl { background-size: 100% 62%; }
+.sheet code { font: 500 .88em var(--f-mono); background: rgba(43,34,0,.09); padding: .08em .35em; border-radius: 4px; }
+.loopfig { margin: 6px 0 14px; color: var(--pi); }
+.loop { display: block; width: 100%; height: auto; }
+.lp-box { fill: rgba(255,255,255,.5); stroke: var(--pi); stroke-width: 1.4; }
+.lp-t { font: 500 12.5px var(--f-mono); fill: var(--pi); }
+.lp-ar, .lp-back { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 5 5; }
+.lp-back { stroke: #b3261e; color: #b3261e; }
+.lp-cap { font: 500 11px var(--f-mono); fill: #8a2a12; letter-spacing: .08em; }
+@media (prefers-reduced-motion: no-preference) { .js .in .lp-ar, .js .in .lp-back { animation: lpflow 1.6s linear infinite; } @keyframes lpflow { to { stroke-dashoffset: -20; } } }
+.qs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.qs li { font: 500 .78rem/1.3 var(--f-mono); padding: 7px 11px; border: 1.5px solid var(--pi); border-radius: 999px; color: var(--pi); background: rgba(255,255,255,.3); }
+.qs li::before { content: "? "; color: #b3261e; font-weight: 700; }
+.ck-rail { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 10px; margin: 0 0 8px; padding: 12px 0; border-block: 1px solid rgba(43,34,0,.35); }
+.ck-rail a { display: flex; gap: 8px; align-items: baseline; text-decoration: none; color: var(--pi); font-size: .8rem; line-height: 1.3; padding: 3px 4px; border-radius: 4px; }
+.ck-rail a b { font: 600 .72rem var(--f-mono); color: #b3261e; }
+.ck-rail a:hover, .ck-rail a:focus-visible { background: rgba(255,255,255,.5); }
+.phase { margin-top: 22px; }
+.phase-h { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; font: 600 .74rem/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #8a2a12; }
+.phase-h::after { content: ""; flex: 1; height: 1px; background: rgba(43,34,0,.4); }
+.ck { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 4px 12px; padding: 14px 0 6px; scroll-margin-top: 90px; }
+.ck-n { font: 600 1.9rem/1 var(--f-mono); color: rgba(43,34,0,.82); letter-spacing: -.04em; }
+.ck-b h5, .bey h5 { font: 600 1.14rem/1.3 var(--f-head); color: var(--pi); margin-bottom: 6px; }
+.ck-b p, .bey p { margin-top: .55em; font-size: 1rem; line-height: 1.64; }
+.js .ck, .js .bey li { opacity: 0; transform: translateY(14px); transition: opacity .55s var(--ease), transform .55s var(--ease); }
+.js .ck.in, .js .bey li.in { opacity: 1; transform: none; }
+.bey { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin-top: 6px; }
+.bey li { padding: 14px 16px; border: 1.5px solid rgba(43,34,0,.55); border-radius: 8px; background: rgba(255,255,255,.3); }
+.sheet--soon { min-height: 280px; display: grid; align-content: center; text-align: center; padding-inline: 44px; border: 2px dashed rgba(43,34,0,.5); background: linear-gradient(180deg, rgba(253,238,154,.55), rgba(249,226,122,.55)); }
+.sheet--soon::before { display: none; }
+@media (max-width: 760px) {
+  .papers { grid-template-columns: 1fr 1fr; grid-template-areas: "top top" "track track" "prev next"; }
+  .pp-btn { position: static; width: 100%; border-radius: 12px; }
+  .sheet { padding: 26px 18px 30px 46px; background: linear-gradient(90deg, transparent 34px, rgba(179,38,30,.55) 34px, rgba(179,38,30,.55) 35px, transparent 35px), repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px), linear-gradient(180deg, var(--y), var(--y2)); }
+  .sheet::before { left: 8px; width: 12px; }
+  .ck { grid-template-columns: 1fr; } .ck-n { font-size: 1.4rem; }
+  .bey { grid-template-columns: 1fr; }
+}
+.ck-n { line-height: 1.2; }
+.ck-b h5 { padding-top: .22rem; }
+@media (max-width: 760px) { .ck-b h5 { padding-top: 0; } }
+.pb-lead { margin: 4px 0 10px; font-size: 1.02rem; line-height: 1.6; }
+.pb-steps { counter-reset: st; display: grid; gap: 6px; margin: 0 0 10px; }
+.pb-steps li { counter-increment: st; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; padding: 8px 12px 8px 8px; border-left: 3px solid #b3261e; background: rgba(255,255,255,.3); border-radius: 0 6px 6px 0; line-height: 1.5; }
+.pb-steps li::before { content: counter(st, decimal-leading-zero); font: 600 .78rem/1.9 var(--f-mono); color: #b3261e; }
+.pb-b { display: grid; gap: 6px; margin-top: 12px; }
+.pb-b li { position: relative; padding-left: 20px; line-height: 1.55; }
+.pb-b li::before { content: ">"; position: absolute; left: 2px; font: 700 .85rem/1.7 var(--f-mono); color: #b3261e; }
+.pb-tw { overflow-x: auto; margin: 4px 0 6px; border: 1.5px solid rgba(43,34,0,.55); border-radius: 8px; background: rgba(255,255,255,.3); }
+.pb-t { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.45; min-width: 560px; }
+.pb-t th, .pb-t td { text-align: left; padding: 9px 12px; vertical-align: top; border-bottom: 1px solid rgba(43,34,0,.25); color: var(--pi); }
+.pb-t thead th { font: 600 .7rem var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #8a2a12; background: rgba(43,34,0,.07); }
+.pb-t tbody th { font-weight: 600; width: 24%; }
+.pb-t tr:last-child > * { border-bottom: 0; }
+.sev { display: grid; gap: 8px; margin: 6px 0 10px; }
+.sev li { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 12px 14px; border: 1.5px solid rgba(43,34,0,.55); border-radius: 8px; background: rgba(255,255,255,.3); }
+.sev-id { font: 700 1.25rem/1 var(--f-mono); padding: 8px 0; text-align: center; border-radius: 6px; color: #fff8e6; background: #6a7d2a; }
+.sev-S1 .sev-id { background: #9a8a10; } .sev-S2 .sev-id { background: #c8641a; } .sev-S3 .sev-id { background: #b3261e; }
+.sev h5 { font: 600 1.05rem/1.3 var(--f-head); color: var(--pi); }
+.sev p { margin-top: .25em; font-size: .95rem; line-height: 1.5; }
+.sev-a { color: var(--pi2); }
+.sev-h { font: 600 .72rem/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: #8a2a12; text-align: right; max-width: 110px; padding-top: 4px; }
+.pb-code { margin: 8px 0 4px; padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #2b2200; color: #fdee9a; font: 400 .82rem/1.65 var(--f-mono); }
+.pb-code code { background: none; padding: 0; font: inherit; color: inherit; }
+.js .pb { opacity: 0; transform: translateY(14px); transition: opacity .55s var(--ease), transform .55s var(--ease); }
+.js .pb.in { opacity: 1; transform: none; }
+@media (max-width: 760px) { .sev li { grid-template-columns: 44px minmax(0, 1fr); } .sev-h { grid-column: 2; text-align: left; max-width: none; padding-top: 0; } }
+.sev li > div { display: block; min-width: 0; }
+.sev li > div > h5 { margin: 0; padding: 0; }
+.sev li > div > p { margin: .3em 0 0; }
+.sev-id { align-self: start; }
 </style>
 <script>document.documentElement.className += " js";</script>
 
@@ -337,7 +440,7 @@ main:focus { outline: none; }
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="nav-name" href="#top">Mennatallah Elmelegy</a>
-    <nav class="nav-links" aria-label="Sections"><ul id="nav-links"><li><a href="#top">Home</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#research">Research</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    <nav class="nav-links" aria-label="Sections"><ul id="nav-links"><li><a href="#top">Home</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#research">Research</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#papers">Papers</a></li><li><a href="#contact">Contact</a></li></ul></nav>
     <div class="nav-icons">
       <a class="iconbtn" href="#contact" data-compose aria-label="Write an email" title="Write an email"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 8.2L20 7.5V7l-8 5.6L4 7v.5z"/></svg></a>
       <a class="iconbtn" href="https://github.com/menna-meligy" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="iconbtn" href="https://www.linkedin.com/in/menna-melegy-8441a41ab/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3.300 6.500H5V18h2.300zM6.150 5.400a1.350 1.350 0 1 0 0 2.700 1.350 1.350 0 0 0 0-2.700zM18.500 13.100c0-2.400-1.300-3.800-3.300-3.800-1.100 0-1.900.5-2.300 1.200V9.500h-2.200V18H13v-4.500c0-1.200.6-2 1.600-2s1.500.7 1.500 2V18h2.400z"/></svg></a>
@@ -519,6 +622,75 @@ main:focus { outline: none; }
       <button type="button" class="net-g" data-g="3">Security</button>
       <button type="button" class="net-s" data-g="3">Network anomaly detection</button><button type="button" class="net-s" data-g="3">IDS/IPS</button><button type="button" class="net-s" data-g="3">Firewalls</button><button type="button" class="net-s" data-g="3">CCNA</button>
     </div>
+  </div>
+</section>
+<section class="sec" id="papers" aria-labelledby="h-papers">
+  <h2 class="sec-h" id="h-papers"><span class="slash" aria-hidden="true">/</span>papers</h2>
+  <div class="papers" id="papers-car">
+    <div class="pp-top"><span class="pp-count" id="pp-count" aria-live="polite"></span><span class="pp-dots" id="pp-dots" aria-hidden="true"><i data-i="0"></i><i data-i="1"></i><i data-i="2"></i></span></div>
+    <button type="button" class="iconbtn pp-btn pp-prev" id="pp-prev" aria-label="Previous paper"><span class="flip"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+    <ul class="pp-track" id="pp-track" tabindex="0" aria-label="Papers"><li class="paper-slide" id="paper-ai-practices" aria-labelledby="pt-ai-practices"><article class="sheet">
+      <header class="sheet-head"><p class="sheet-k">Field notes · paper 01</p><h3 class="sheet-t" id="pt-ai-practices">AI best practices: ten checks for developers working in tech now</h3><p class="sheet-m">London · Dec 2026 · written after two of the biggest AI conferences in London</p></header>
+      <section class="abs" aria-label="Abstract"><span class="abs-l">Abstract</span><p>It is the most interesting time ever to be in tech. After two AI conferences in one week I felt a bit behind, so I wrote down what I was missing and how to check that I use the best practices in my work and personal projects. The short version: <mark class="hl">define good in a form an agent can run, delegate what is cheap to verify, keep humans on the judgement, and turn every mistake into a rule in the environment</mark>.</p></section>
+      <figure class="loopfig"><svg class="loop" viewBox="0 0 880 96" role="img" aria-label="The loop: spec / eval, then agent, then verify, then ship, then prod signals, then rules, and back to the spec">
+    <defs><marker id="lp-a" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l8 4-8 4z" fill="currentColor"/></marker></defs>
+    <g><rect x="15" y="26" width="116" height="34" rx="6" class="lp-box"/><text x="73" y="48" text-anchor="middle" class="lp-t">spec / eval</text></g><path d="M133 43h25" class="lp-ar" marker-end="url(#lp-a)"/><g><rect x="162" y="26" width="116" height="34" rx="6" class="lp-box"/><text x="220" y="48" text-anchor="middle" class="lp-t">agent</text></g><path d="M280 43h25" class="lp-ar" marker-end="url(#lp-a)"/><g><rect x="309" y="26" width="116" height="34" rx="6" class="lp-box"/><text x="367" y="48" text-anchor="middle" class="lp-t">verify</text></g><path d="M427 43h25" class="lp-ar" marker-end="url(#lp-a)"/><g><rect x="455" y="26" width="116" height="34" rx="6" class="lp-box"/><text x="513" y="48" text-anchor="middle" class="lp-t">ship</text></g><path d="M573 43h25" class="lp-ar" marker-end="url(#lp-a)"/><g><rect x="602" y="26" width="116" height="34" rx="6" class="lp-box"/><text x="660" y="48" text-anchor="middle" class="lp-t">prod signals</text></g><path d="M720 43h25" class="lp-ar" marker-end="url(#lp-a)"/><g><rect x="749" y="26" width="116" height="34" rx="6" class="lp-box"/><text x="807" y="48" text-anchor="middle" class="lp-t">rules</text></g>
+    <path d="M807 62v20H73V62" class="lp-back" marker-end="url(#lp-a)"/>
+    <text x="440" y="92" text-anchor="middle" class="lp-cap">every mistake becomes a rule</text>
+  </svg></figure>
+      <ul class="qs" aria-label="Questions this answers"><li>How to trust an agent's output?</li><li>How to debug agents?</li><li>How to build a balanced AI factory, and is it safe on prod?</li></ul>
+      <nav class="ck-rail" aria-label="The 10 checks"><a href="#ck-ai-practices-1"><b>01</b><span>Find out what &quot;good&quot; means</span></a><a href="#ck-ai-practices-2"><b>02</b><span>Delegate by verifiability</span></a><a href="#ck-ai-practices-3"><b>03</b><span>Keep diffs under about 450 lines</span></a><a href="#ck-ai-practices-4"><b>04</b><span>Measure the right things</span></a><a href="#ck-ai-practices-5"><b>05</b><span>Never let AI be the sole approver</span></a><a href="#ck-ai-practices-6"><b>06</b><span>Spend time with real users</span></a><a href="#ck-ai-practices-7"><b>07</b><span>Turn the deterministic part into code</span></a><a href="#ck-ai-practices-8"><b>08</b><span>Build a trust ladder, not a lock-in</span></a><a href="#ck-ai-practices-9"><b>09</b><span>Connect external systems to the inner loops</span></a><a href="#ck-ai-practices-10"><b>10</b><span>Run chief-of-staff agents and verification swarms</span></a></nav>
+      <section class="phase"><h4 class="phase-h"><span>Before building</span></h4>
+        <div class="ck" id="ck-ai-practices-1"><span class="ck-n" aria-hidden="true">01</span><div class="ck-b"><h5>Find out what &quot;good&quot; means</h5><p>Write the definition down in a form an agent can use: a <mark class="hl">spec, a rubric or an eval</mark>, not a conversation. If it only exists in your head, the agent cannot build it.</p></div></div></section><section class="phase"><h4 class="phase-h"><span>While building</span></h4>
+        <div class="ck" id="ck-ai-practices-2"><span class="ck-n" aria-hidden="true">02</span><div class="ck-b"><h5>Delegate by verifiability</h5><p>Passing tests is not the same as <mark class="hl">&quot;a maintainer would merge this&quot;</mark>. Add the unwritten criteria to the spec: code style, side effects, external systems, project history.</p><p><mark class="hl">Feed the agent the check, not just the task.</mark> Give it the tests, rubric or eval so it can iterate toward it, instead of you reviewing every attempt by hand.</p><p>Delegate anything cheap to verify. Before handing over a task, ask how you would automatically tell whether the result is good. If you have an answer, delegate it. If you do not, <mark class="hl">build that check first</mark></p></div></div>
+        <div class="ck" id="ck-ai-practices-3"><span class="ck-n" aria-hidden="true">03</span><div class="ck-b"><h5>Keep diffs under about 450 lines</h5><p>That is roughly what one person can review in a sitting. Ask the agent to <mark class="hl">split work into smaller reviewable pieces</mark>.</p></div></div></section><section class="phase"><h4 class="phase-h"><span>After shipping</span></h4>
+        <div class="ck" id="ck-ai-practices-4"><span class="ck-n" aria-hidden="true">04</span><div class="ck-b"><h5>Measure the right things</h5><p>Track <mark class="hl">how often reviewer comments get acted on</mark>. It shows whether your review layer is useful or noisy. Tune your tests accordingly and raise the level of testing. <mark class="hl">Treat production as the last reviewer.</mark></p></div></div>
+        <div class="ck" id="ck-ai-practices-5"><span class="ck-n" aria-hidden="true">05</span><div class="ck-b"><h5>Never let AI be the sole approver</h5><p>Dexter Horthy's team tried no review and had to rip out whole systems. Amazon now requires senior sign-off. <mark class="hl">Run more than one AI reviewer</mark>: four reviewers found real bugs, but different ones, so treat each as a partial net.</p><p><mark class="hl">Every time you correct the same thing twice, write it into the standards the agent reads.</mark></p></div></div></section><section class="phase"><h4 class="phase-h"><span>Always</span></h4>
+        <div class="ck" id="ck-ai-practices-6"><span class="ck-n" aria-hidden="true">06</span><div class="ck-b"><h5>Spend time with real users</h5><p>Attend the client meetings. Talk to users, then <mark class="hl">write the spec from what you learned</mark> and decide what to build and what to change. Learn the domain you build for. If you lead a team, train juniors on spec-writing and customer conversations, not tickets.</p></div></div></section><section class="phase"><h4 class="phase-h"><span>The environment</span></h4>
+        <div class="ck" id="ck-ai-practices-7"><span class="ck-n" aria-hidden="true">07</span><div class="ck-b"><h5>Turn the deterministic part into code</h5><p>A skill is a wrapper: light instructions plus a custom tool. <mark class="hl">Extract the deterministic part into a script or a CLI</mark> and leave only the parts that need judgement to the agent. Let agents shine in the non-deterministic parts.</p></div></div>
+        <div class="ck" id="ck-ai-practices-8"><span class="ck-n" aria-hidden="true">08</span><div class="ck-b"><h5>Build a trust ladder, not a lock-in</h5><p>Spend time on the environment. Do not lock in to one agent for long: you would have little time left to advance your tooling and <mark class="hl">sharpen your own knife</mark>.</p><p><mark class="hl">Watch your agent like a hawk</mark> and turn each mistake into a rule in the environment. Climb the ladder one rung at a time, and add automated triggers on prod and in your repo.</p></div></div></section><section class="phase"><h4 class="phase-h"><span>The loops</span></h4>
+        <div class="ck" id="ck-ai-practices-9"><span class="ck-n" aria-hidden="true">09</span><div class="ck-b"><h5>Connect external systems to the inner loops</h5><p>Triggers pull information into the loop. Example: tell the agent to <mark class="hl">subscribe to a Slack channel</mark>. Every time a bug report lands, it reproduces the issue and triages it with the verification skills. Set up both the inner loop (build, test, fix) and the outer loop (prod, users, reports).</p><p>Then feed context in, or teach the agents how to fetch it themselves.</p></div></div>
+        <div class="ck" id="ck-ai-practices-10"><span class="ck-n" aria-hidden="true">10</span><div class="ck-b"><h5>Run chief-of-staff agents and verification swarms</h5><p>A chief-of-staff agent uses judgement to <mark class="hl">spot patterns and write them to a file before fixing anything</mark>. Run 10 or more, around the clock: dashboard performance, bug fixing, rewriting parts in a different way, and which new features clients would benefit from.</p><p>Per pull request, spawn a bunch of verifying agents: <mark class="hl">fuzz, run the application, use it like a client, hunt for regressions and bugs, fix what they find</mark>, and get the PR to a state where it can land. Review in the morning from the commit history, and correct course if something is wrong. At full autopilot, people review their PR after it has landed in prod.</p></div></div></section>
+      
+      <section class="phase beyond"><h4 class="phase-h"><span>Beyond the ten</span></h4><ul class="bey"><li><h5>Provable code</h5><p>Expect agent-oriented programming languages with <mark class="hl">proofs built in</mark>. Check that your code is right mathematically, not only functionally.</p></li><li><h5>Mine your own transcripts</h5><p>Tell the agent to read <mark class="hl">every time you had to intervene</mark>, then turn the patterns into lint rules or new skills. It is a treasure trove of context: the process, materialised and shaped to your usage.</p></li><li><h5>Transcript priming</h5><p>Bring context from earlier chats into a new one. <mark class="hl">Collapse and compress the relevant history</mark> so the agent reads it before it starts.</p></li><li><h5>Skills as workflows</h5><p>With the latest models, <mark class="hl">delete the exact scripts and keep the workflow</mark>: a series of steps. Over time make skills smaller and more compact. Turn the abstract process into language, and once it sits on the surface you can pick it up.</p></li></ul></section>
+    </article></li><li class="paper-slide" id="paper-playbook" aria-labelledby="pt-playbook"><article class="sheet">
+      <header class="sheet-head"><p class="sheet-k">Playbook · paper 02</p><h3 class="sheet-t" id="pt-playbook">Verification loops, trigger points and a PR severity classifier</h3><p class="sheet-m">Compact and practical · the review budget goes to the PRs that can hurt</p></header>
+      <section class="abs" aria-label="Abstract"><span class="abs-l">Abstract</span><p>Three pieces that keep a human out of the routine. <mark class="hl">A verification loop proves each PR with evidence</mark>, <mark class="hl">triggers pull work into agents without anyone asking</mark>, and <mark class="hl">a severity classifier decides how much human attention a PR gets</mark>. Low-risk changes land with a morning digest; only high-blast-radius ones wait for a person.</p></section>
+      
+      
+      
+      
+      <section class="phase pb"><h4 class="phase-h"><span>A · The verification loop (per PR)</span></h4>
+        <p class="pb-lead">Run it on every push. Cheapest checks first, expensive ones only if the cheap ones pass.</p>
+        <ol class="pb-steps"><li><span><mark class="hl">Static</mark>: build, typecheck, lint, secret scan. Deterministic, no agent needed.</span></li><li><span><mark class="hl">Tests</mark>: unit and property tests, plus the new tests the agent wrote for this change.</span></li><li><span><mark class="hl">Run it</mark>: start the app and drive it like a user (browser or CLI script). Capture screenshots, logs, exit codes.</span></li><li><span><mark class="hl">Fuzz</mark>: odd inputs, empty states, large payloads, bad auth, double submits.</span></li><li><span><mark class="hl">Regress</mark>: replay recorded prod cases or the eval set and compare with main.</span></li><li><span><mark class="hl">Second opinion</mark>: an independent reviewer (different model or prompt) reads the diff against the spec.</span></li><li><span><mark class="hl">Report</mark>: pass or fail per step with the evidence attached. &quot;Looks good&quot; is not a result.</span></li></ol>
+        
+        
+        
+        <ul class="pb-b"><li>Exit rule: at most 3 fix-and-retry rounds, then stop and hand the failing check to a human.</li><li>The agent may not edit the tests, CI config or classifier it is judged by without raising severity.</li><li>Every escaped bug adds one check to the loop.</li></ul>
+      </section><section class="phase pb"><h4 class="phase-h"><span>B · Trigger points</span></h4>
+        <p class="pb-lead">Do not prompt the agent. Wire events to it, and give each event one narrow job and one output.</p>
+        
+        <div class="pb-tw"><table class="pb-t"><thead><tr><th scope="col">Trigger</th><th scope="col">Agent job</th><th scope="col">Output</th></tr></thead><tbody><tr><th scope="row">PR opened or pushed</th><td>Run the verification loop</td><td>Status check and a short evidence summary</td></tr><tr><th scope="row">CI red on main</th><td>Reproduce, bisect to the commit</td><td>Fix PR, or an issue with the repro</td></tr><tr><th scope="row">Bug report in the Slack channel</th><td>Reproduce and triage with the verification skill</td><td>Thread reply: severity, repro steps, owner</td></tr><tr><th scope="row">Error-rate or latency alert</th><td>Pull logs and traces, form a hypothesis</td><td>Issue with evidence. No auto-fix on prod without a gate</td></tr><tr><th scope="row">Merge to main</th><td>Smoke test, watch metrics for a window</td><td>Rollback proposal if a threshold is crossed</td></tr><tr><th scope="row">Same review comment twice</th><td>Write it into the standards file or a lint rule</td><td>A PR to the standards, reviewed by a human</td></tr><tr><th scope="row">Nightly schedule</th><td>Chief of staff: slow dashboards, flaky tests, dependency drift</td><td>One digest, ranked, appended to the log</td></tr></tbody></table></div>
+        
+        
+        
+      </section><section class="phase pb"><h4 class="phase-h"><span>C · PR severity classifier</span></h4>
+        <p class="pb-lead">Classify by <mark class="hl">blast radius, not diff size</mark>. A script applies path and content rules; the agent can raise a level but never lower one.</p>
+        
+        
+        <ul class="sev"><li class="sev-S0"><span class="sev-id">S0</span><div><h5>Trivial</h5><p>Docs, comments, copy, formatting, tests only. No runtime path changes.</p><p class="sev-a"><b>Agent:</b> Auto-merge on green checks and one AI review.</p></div><span class="sev-h">Morning digest</span></li><li class="sev-S1"><span class="sev-id">S1</span><div><h5>Low</h5><p>Contained change in one module, covered by tests, reversible or behind a flag.</p><p class="sev-a"><b>Agent:</b> Full loop and two AI reviewers.</p></div><span class="sev-h">Skim the summary</span></li><li class="sev-S2"><span class="sev-id">S2</span><div><h5>Medium</h5><p>Shared code, API contract, perf-sensitive path, new dependency, schema-adjacent.</p><p class="sev-a"><b>Agent:</b> Full loop and a senior reads the diff.</p></div><span class="sev-h">Review within a day</span></li><li class="sev-S3"><span class="sev-id">S3</span><div><h5>High</h5><p>Auth, payments, data migrations, infra as code, secrets or permissions, prod config, deleting data, customer data.</p><p class="sev-a"><b>Agent:</b> Blocking senior sign-off, staged rollout, written rollback plan.</p></div><span class="sev-h">Blocks the merge</span></li></ul>
+        <pre class="pb-code" tabindex="0"><code>paths:   auth/** payments/** migrations/** infra/** .github/** -&gt; S3
+signals: diff &gt; 450 lines            -&gt; +1 level
+         touches files with no tests  -&gt; +1 level
+         edits tests, CI or this file -&gt; S3
+         reviewers disagree           -&gt; +1 level
+         verification confidence low  -&gt; +1 level
+rule:    final = max(script, agent). Never lower.</code></pre>
+        <ul class="pb-b"><li>Attention budget: humans read S2 and S3 plus any disagreement. S0 and S1 arrive as a digest.</li><li>Tune it with data: revert rate and escaped-bug rate per level, and how often review comments get acted on. A reverted S0 or S1 means the thresholds are too loose.</li></ul>
+      </section>
+      
+    </article></li><li class="paper-slide" id="paper-next" aria-label="Paper 03: coming soon"><article class="sheet sheet--soon"><p class="sheet-k">Next paper · 03</p><h3 class="sheet-t">In progress</h3><p class="sheet-m">The next sheet will land here.</p></article></li></ul>
+    <button type="button" class="iconbtn pp-btn pp-next" id="pp-next" aria-label="Next paper"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
 </section>
 <section class="socials" id="contact" aria-label="Contact">
@@ -747,6 +919,27 @@ window.PORTRAIT = {"cols":104,"rows":126,"data":"0000000000000000000000000000000
     track.addEventListener("scroll", function () { W.requestAnimationFrame(carSync); }, { passive: true });
     carSync();
   }
+
+
+  /* ====================== papers carousel ====================== */
+  (function papers() {
+    var tr = $("#pp-track"), sl = $$("#pp-track .paper-slide"), pv = $("#pp-prev"), nx = $("#pp-next"), ct = $("#pp-count"), dots = $$("#pp-dots i");
+    if (!tr || !sl.length || !pv || !nx) return;
+    function idx() { var b = 0, bd = Infinity, mid = tr.getBoundingClientRect().left + tr.clientWidth / 2; sl.forEach(function (c, i) { var r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; b = i; } }); return b; }
+    function go(i) { i = Math.max(0, Math.min(sl.length - 1, i)); tr.scrollTo({ left: sl[i].offsetLeft - tr.offsetLeft - (tr.clientWidth - sl[i].offsetWidth) / 2, behavior: reduced() ? "auto" : "smooth" }); }
+    function sync() { var i = idx(); pv.disabled = i === 0; nx.disabled = i === sl.length - 1; ct.textContent = "paper " + (i + 1) + " / " + sl.length; dots.forEach(function (d, k) { d.classList.toggle("on", k === i); }); }
+    pv.addEventListener("click", function () { go(idx() - 1); });
+    nx.addEventListener("click", function () { go(idx() + 1); });
+    dots.forEach(function (d, k) { d.addEventListener("click", function () { go(k); }); });
+    tr.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); go(idx() + 1); } else if (e.key === "ArrowLeft") { e.preventDefault(); go(idx() - 1); } });
+    tr.addEventListener("scroll", function () { W.requestAnimationFrame(sync); }, { passive: true });
+    sync();
+    /* reveal each note and sweep its highlights as it scrolls into view */
+    var items = $$("#pp-track .abs, #pp-track .ck, #pp-track .pb, #pp-track .bey li, #pp-track .loopfig");
+    if (!("IntersectionObserver" in W) || reduced()) { items.forEach(function (n) { n.classList.add("in"); }); return; }
+    var io = new W.IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
+    items.forEach(function (n) { io.observe(n); });
+  })();
 
   /* ====================== toolkit network ======================
      Drawn like nerve cells: one central cell body, a neuron per skill group around it, and each

@@ -194,6 +194,10 @@ main:focus { outline: none; }
 .proj--grid .proj-art { min-height: 140px; padding: 18px; }
 .proj--grid .proj-art svg { max-width: 240px; }
 .proj--grid .chips { margin-top: 14px; }
+/* research carousel: same card as the projects grid, two across, so both rows line up */
+.track { align-items: stretch; padding: 4px 0; margin: -4px 0; }
+.track .proj.proj--row { flex: 0 0 calc((100% - 20px) / 2); }
+@media (max-width: 860px) { .track .proj.proj--row { flex-basis: 88%; } }
 @media (max-width: 860px) { .pgrid { grid-template-columns: minmax(0, 1fr); } }
 .car-nav { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
 .car-nav .iconbtn { border: 1px solid var(--line-2); }
@@ -330,7 +334,7 @@ main:focus { outline: none; }
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="nav-name" href="#top">Mennatallah Elmelegy</a>
-    <nav class="nav-links" aria-label="Sections"><ul id="nav-links"><li><a href="#top">Home</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#research">Research</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    <nav class="nav-links" aria-label="Sections"><ul id="nav-links"><li><a href="#top">Home</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#research">Research</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#contact">Contact</a></li></ul></nav>
     <div class="nav-icons">
       <a class="iconbtn" href="#contact" data-compose aria-label="Write an email" title="Write an email"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 8.2L20 7.5V7l-8 5.6L4 7v.5z"/></svg></a>
       <a class="iconbtn" href="https://github.com/menna-meligy" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="iconbtn" href="https://www.linkedin.com/in/menna-melegy-8441a41ab/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3.300 6.500H5V18h2.300zM6.150 5.400a1.350 1.350 0 1 0 0 2.700 1.350 1.350 0 0 0 0-2.700zM18.500 13.100c0-2.400-1.300-3.800-3.300-3.800-1.100 0-1.900.5-2.300 1.200V9.500h-2.200V18H13v-4.500c0-1.200.6-2 1.600-2s1.500.7 1.500 2V18h2.400z"/></svg></a>
@@ -350,16 +354,6 @@ main:focus { outline: none; }
     
     <p class="sub">Senior AI Applied Engineer in London. By day I build production AI pipelines at scale at Signal: multi-workflow systems with automated verification loops and evals that keep output reliable and safe; by night I build hardware and conduct AI research. Sleep is something I haven't fine-tuned yet.</p>
     <p class="hero-cta"><a class="btn btn--line" href="#contact" data-compose><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 8.2L20 7.5V7l-8 5.6L4 7v.5z"/></svg><span>Say hi</span></a></p>
-  </div>
-</section>
-<section class="sec" id="about" aria-labelledby="h-about">
-  <h2 class="sec-h" id="h-about"><span class="slash" aria-hidden="true">/</span>about me</h2>
-  <div class="about about--solo">
-    <div class="about-text">
-      <p class="lead">Senior AI Applied Engineer building production AI pipelines at Signal Ocean, after low-latency trading systems at Morgan Stanley. Hands-on with LLM evaluation, agentic systems, SHAP interpretability and ML security tooling.</p>
-      
-    </div>
-    
   </div>
 </section>
 <section class="sec" id="experience" aria-labelledby="h-experience">
@@ -426,7 +420,7 @@ main:focus { outline: none; }
         <div class="proj-body">
           <p class="label">Project</p>
           <h3>Dressa</h3>
-          <p>Flutter virtual try-on. Garment segmentation (U2Net, ONNX Runtime Web), pose estimation (MediaPipe Pose on web, ML Kit on mobile), landmark-driven placement and scaling.</p><p>100 unit tests plus 80 property-based fit evals. Local AI factory: scan, code-mode fix in an isolated git worktree, deterministic verification, cross-model review, branch for human merge. Live model calls not yet run.</p>
+          <p>Flutter virtual try-on: garment segmentation (U2Net, ONNX Runtime Web), pose estimation (MediaPipe Pose, ML Kit), landmark-driven placement and scaling.</p><p>80 property-based fit evals and a local AI factory (scan, code-mode fix, deterministic verification, cross-model review). Model stage not yet run live.</p>
           <ul class="chips"><li>Flutter</li><li>Pose tracking</li><li>Segmentation</li><li>ONNX Runtime Web</li><li>MediaPipe</li></ul>
           <p class="proj-links"><a class="link link--icon" href="https://github.com/menna-meligy/dressa" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>dressa</span><span class="ext" aria-hidden="true">↗</span></a></p>
         </div>
@@ -448,33 +442,33 @@ main:focus { outline: none; }
   
   <div class="carousel" id="carousel">
     <ul class="track" id="track" tabindex="0" aria-label="Research projects">
-      <li class="proj" id="anomaly" data-chapter="anomaly">
+      <li class="proj proj--grid proj--row" id="anomaly" data-chapter="anomaly">
         <div class="proj-art proj-art--0"><svg viewBox="0 0 320 150" aria-hidden="true" focusable="false"><path d="M10 96c18 0 20-14 36-14s18 18 34 18 18-22 34-22 16 12 30 12 12-62 24-62 10 86 24 86 16-30 32-30 18 14 34 14 18-10 32-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="168" cy="28" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 120h300" stroke="currentColor" stroke-width="1" stroke-dasharray="2 7" opacity=".6"/></svg></div>
         <div class="proj-body">
           <p class="label">Project</p>
           <h3>Real-Time Anomaly Detection Toolkit</h3>
           <p>Real-time network traffic analysis for security and misuse detection: Scapy packet processing, TensorFlow model, ELK pipeline.</p>
-          
+          <ul class="chips"><li>Scapy</li><li>TensorFlow</li><li>ELK</li><li>Security</li><li>Misuse detection</li></ul>
           
         </div>
       </li>
-      <li class="proj" id="bias" data-chapter="bias">
+      <li class="proj proj--grid proj--row" id="bias" data-chapter="bias">
         <div class="proj-art proj-art--1"><svg viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="160" y="18" width="62" height="9" rx="4.5" opacity="0.95"/><rect x="102.8" y="35" width="57" height="9" rx="4.5" opacity="0.4"/><rect x="160" y="52" width="38" height="9" rx="4.5" opacity="0.95"/><rect x="89.6" y="69" width="70" height="9" rx="4.5" opacity="0.4"/><rect x="160" y="86" width="78" height="9" rx="4.5" opacity="0.95"/><rect x="146.8" y="103" width="13" height="9" rx="4.5" opacity="0.4"/><rect x="160" y="120" width="92" height="9" rx="4.5" opacity="0.95"/></g><path d="M160 10v130" stroke="currentColor" stroke-width="1" opacity=".5"/></svg></div>
         <div class="proj-body">
           <p class="label">Project</p>
           <h3>LLM Bias Detection &amp; Interpretability</h3>
           <p>SHAP token attribution of LLM gender bias (Hugging Face Transformers, Qwen2.5-0.5B), validated against a LoRA-planted bias ground truth.</p>
-          
+          <ul class="chips"><li>Hugging Face Transformers</li><li>SHAP</li><li>LLM evaluation</li><li>Interpretability</li></ul>
           <p class="proj-links"><a class="link link--icon" href="https://github.com/menna-meligy/llm-bias-detection-shap" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>llm-bias-detection-shap</span><span class="ext" aria-hidden="true">↗</span></a></p>
         </div>
       </li>
-      <li class="proj" id="lomy" data-chapter="lomy">
+      <li class="proj proj--grid proj--row" id="lomy" data-chapter="lomy">
         <div class="proj-art proj-art--2"><svg viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="40" cy="34" r="4" opacity="0.35"/><circle cx="62" cy="34" r="4" opacity="0.48"/><circle cx="84" cy="34" r="4" opacity="0.61"/><circle cx="106" cy="34" r="4" opacity="0.74"/><circle cx="128" cy="34" r="4" opacity="0.87"/><circle cx="150" cy="34" r="6" opacity="1.00"/></g><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="34" y="70" width="110" height="46" rx="10"/><rect x="176" y="70" width="110" height="46" rx="10" stroke-dasharray="3 6"/><path d="M89 44v26M150 34c50 0 81 8 81 36M144 93h32M286 93h18" stroke-linecap="round"/></g><g fill="currentColor"><rect x="48" y="84" width="60" height="5" rx="2.5"/><rect x="48" y="96" width="82" height="5" rx="2.5" opacity=".6"/><circle cx="206" cy="93" r="5"/><circle cx="231" cy="93" r="5" opacity=".7"/><circle cx="256" cy="93" r="5" opacity=".45"/></g></svg></div>
         <div class="proj-body">
           <p class="label">Project</p>
           <h3>Lomy: persistent-memory voice agent</h3>
           <p>Memory harness for a voice agent: episodic store (every turn) and semantic store (LLM-extracted facts), MiniLM embeddings in ChromaDB, threshold-merged retrieval with a recent-history window, startup back-indexing.</p>
-          
+          <ul class="chips"><li>Episodic memory</li><li>Semantic memory</li><li>MiniLM embeddings</li><li>ChromaDB</li><li>Retrieval</li></ul>
           
         </div>
       </li>
